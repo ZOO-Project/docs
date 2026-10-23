@@ -62,6 +62,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
 <div class="title">request_parser.c File Reference</div>  </div>
@@ -74,7 +75,15 @@ $(function() {
 <code>#include &quot;<a class="el" href="response__print_8h_source.html">response_print.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="caching_8h_source.html">caching.h</a>&quot;</code><br />
 <code>#include &quot;cgic.h&quot;</code><br />
+<code>#include &lt;errno.h&gt;</code><br />
+<code>#include &lt;dirent.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a559d5d5bdfcd0acaabbc4b843b387f70"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a559d5d5bdfcd0acaabbc4b843b387f70">CWL_FAIL</a>(kind,  msg)&#160;&#160;&#160;do { iErrKind = (kind); pccErrMsg = (msg); goto cleanup; } while (0)</td></tr>
+<tr class="separator:a559d5d5bdfcd0acaabbc4b843b387f70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a69873339c0b02f67cbb71bc5ced91e82"><td class="memItemLeft" align="right" valign="top">xmlXPathObjectPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a69873339c0b02f67cbb71bc5ced91e82">extractFromDoc</a> (xmlDocPtr doc, const char *pccSearch)</td></tr>
@@ -125,7 +134,102 @@ Functions</h2></td></tr>
 <tr class="memitem:ab81ec1b6eb80836c73169aed68bc4a61"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ab81ec1b6eb80836c73169aed68bc4a61">parseInputHttpRequests</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *conf, <a class="el" href="service_8h.html#structmaps">maps</a> *inputs, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *hInternet)</td></tr>
 <tr class="memdesc:ab81ec1b6eb80836c73169aed68bc4a61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse all the http requests possibily attached to inputs and, add them to the request queue.  <a href="request__parser_8c.html#ab81ec1b6eb80836c73169aed68bc4a61">More...</a><br /></td></tr>
 <tr class="separator:ab81ec1b6eb80836c73169aed68bc4a61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a1d16a21af7b620cdbd34627220356f"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a0a1d16a21af7b620cdbd34627220356f">getDirName</a> (const char *pccPath)</td></tr>
+<tr class="memdesc:a0a1d16a21af7b620cdbd34627220356f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the parent directory of the given path, allocated with malloc.  <a href="request__parser_8c.html#a0a1d16a21af7b620cdbd34627220356f">More...</a><br /></td></tr>
+<tr class="separator:a0a1d16a21af7b620cdbd34627220356f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a088b7b3f86c7fda6df094f2a95f66393"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a088b7b3f86c7fda6df094f2a95f66393">findBytes</a> (const char *pccData, size_t stDataLen, const char *pccNeedle, size_t stNeedleLen)</td></tr>
+<tr class="memdesc:a088b7b3f86c7fda6df094f2a95f66393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Searches for a sequence of bytes (needle) within a larger block of data.  <a href="request__parser_8c.html#a088b7b3f86c7fda6df094f2a95f66393">More...</a><br /></td></tr>
+<tr class="separator:a088b7b3f86c7fda6df094f2a95f66393"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac19e5654bb1bdced6f1569ac74a24afd"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ac19e5654bb1bdced6f1569ac74a24afd">findHeaderEnd</a> (const char *pccStart, const char *pccEnd, size_t *pstSepLen)</td></tr>
+<tr class="memdesc:ac19e5654bb1bdced6f1569ac74a24afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the end of the headers in a CWL multipart message.  <a href="request__parser_8c.html#ac19e5654bb1bdced6f1569ac74a24afd">More...</a><br /></td></tr>
+<tr class="separator:ac19e5654bb1bdced6f1569ac74a24afd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff3e9c5e862d38b1183c10c2e15455dd"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#aff3e9c5e862d38b1183c10c2e15455dd">findBoundaryLine</a> (const char *pccBody, const char *pccFrom, const char *pccEnd, const char *pccDelim, size_t stDelimLen, int *piIsFinal, const char **ppcAfterLine)</td></tr>
+<tr class="memdesc:aff3e9c5e862d38b1183c10c2e15455dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the next boundary delimiter LINE in a multipart body.  <a href="request__parser_8c.html#aff3e9c5e862d38b1183c10c2e15455dd">More...</a><br /></td></tr>
+<tr class="separator:aff3e9c5e862d38b1183c10c2e15455dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab69effdf88ecda722500848acf23025e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ab69effdf88ecda722500848acf23025e">splitHeaderLine</a> (const char *pccLine, size_t stLen, char **ppcField, char **ppcValue)</td></tr>
+<tr class="memdesc:ab69effdf88ecda722500848acf23025e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a header line into its field and value components.  <a href="request__parser_8c.html#ab69effdf88ecda722500848acf23025e">More...</a><br /></td></tr>
+<tr class="separator:ab69effdf88ecda722500848acf23025e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61b33b331026d6bde84742b62b8f8841"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a61b33b331026d6bde84742b62b8f8841">stripAngleBrackets</a> (const char *pccInput)</td></tr>
+<tr class="memdesc:a61b33b331026d6bde84742b62b8f8841"><td class="mdescLeft">&#160;</td><td class="mdescRight">Strips angle brackets from a string if they exist.  <a href="request__parser_8c.html#a61b33b331026d6bde84742b62b8f8841">More...</a><br /></td></tr>
+<tr class="separator:a61b33b331026d6bde84742b62b8f8841"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a812614ecb5f1621b10f8975e3d32a8bd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a812614ecb5f1621b10f8975e3d32a8bd">freeCwlParts</a> (<a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a> *pcpParts, int iNbParts)</td></tr>
+<tr class="memdesc:a812614ecb5f1621b10f8975e3d32a8bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees the strings owned by the parts.  <a href="request__parser_8c.html#a812614ecb5f1621b10f8975e3d32a8bd">More...</a><br /></td></tr>
+<tr class="separator:a812614ecb5f1621b10f8975e3d32a8bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad62e7f735d25a8ff464410c251ba6598"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ad62e7f735d25a8ff464410c251ba6598">parsePartHeaders</a> (const char *pccHeaderBlock, size_t stLen, <a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a> *pcpPart)</td></tr>
+<tr class="memdesc:ad62e7f735d25a8ff464410c251ba6598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the headers of a multipart part and fills the corresponding fields in the <a class="el" href="request__parser_8h.html#structcwlPart" title="Structure representing a single part of a multipart request.">cwlPart</a> structure.  <a href="request__parser_8c.html#ad62e7f735d25a8ff464410c251ba6598">More...</a><br /></td></tr>
+<tr class="separator:ad62e7f735d25a8ff464410c251ba6598"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8318563531f3276b99745800d6b74f70"><td class="memItemLeft" align="right" valign="top"><a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a8318563531f3276b99745800d6b74f70">splitMultipartRelated</a> (const char *pccBody, size_t stBodyLen, const char *pccBoundary, <a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a> pcpParts[], int iMaxParts, int *piNbParts)</td></tr>
+<tr class="memdesc:a8318563531f3276b99745800d6b74f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Splits a multipart/related body into its constituent parts.  <a href="request__parser_8c.html#a8318563531f3276b99745800d6b74f70">More...</a><br /></td></tr>
+<tr class="separator:a8318563531f3276b99745800d6b74f70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ff8614ad40850a6622a4053f65a8a74"><td class="memItemLeft" align="right" valign="top"><a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a2ff8614ad40850a6622a4053f65a8a74">sanitizeRelativePath</a> (const char *pccRawName, char **ppcOut)</td></tr>
+<tr class="memdesc:a2ff8614ad40850a6622a4053f65a8a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sanitize a relative file path.  <a href="request__parser_8c.html#a2ff8614ad40850a6622a4053f65a8a74">More...</a><br /></td></tr>
+<tr class="separator:a2ff8614ad40850a6622a4053f65a8a74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89015b1978df16e25143175b33b961d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a89015b1978df16e25143175b33b961d4">pathStaysUnderWorkDir</a> (const char *pccWorkDir, const char *pccFullPath)</td></tr>
+<tr class="memdesc:a89015b1978df16e25143175b33b961d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that the parent directory of fullPath resolves under workDir.  <a href="request__parser_8c.html#a89015b1978df16e25143175b33b961d4">More...</a><br /></td></tr>
+<tr class="separator:a89015b1978df16e25143175b33b961d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f16854a6462b1666d7a0f69743f4665"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a5f16854a6462b1666d7a0f69743f4665">mkdirOne</a> (const char *pccPath)</td></tr>
+<tr class="memdesc:a5f16854a6462b1666d7a0f69743f4665"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates one directory; an already existing path is accepted ONLY if it is a real directory (not a file, not a symlink).  <a href="request__parser_8c.html#a5f16854a6462b1666d7a0f69743f4665">More...</a><br /></td></tr>
+<tr class="separator:a5f16854a6462b1666d7a0f69743f4665"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac97425c42eb552d6c20bae57b6a417d8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ac97425c42eb552d6c20bae57b6a417d8">mkdirRecursive</a> (const char *pccPath)</td></tr>
+<tr class="memdesc:ac97425c42eb552d6c20bae57b6a417d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively create the specified directory and all its missing parent directories.  <a href="request__parser_8c.html#ac97425c42eb552d6c20bae57b6a417d8">More...</a><br /></td></tr>
+<tr class="separator:ac97425c42eb552d6c20bae57b6a417d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a846f6e695d818905a1571affe1f04b95"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a846f6e695d818905a1571affe1f04b95">mkdirRecursiveForFile</a> (const char *pccFilePath)</td></tr>
+<tr class="memdesc:a846f6e695d818905a1571affe1f04b95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively create the parent directory of the specified file path (without creating the file itself).  <a href="request__parser_8c.html#a846f6e695d818905a1571affe1f04b95">More...</a><br /></td></tr>
+<tr class="separator:a846f6e695d818905a1571affe1f04b95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6937632020ccdda7823d0635f6579526"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a6937632020ccdda7823d0635f6579526">removeRecursive</a> (const char *pccPath)</td></tr>
+<tr class="memdesc:a6937632020ccdda7823d0635f6579526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively remove the specified file or directory.  <a href="request__parser_8c.html#a6937632020ccdda7823d0635f6579526">More...</a><br /></td></tr>
+<tr class="separator:a6937632020ccdda7823d0635f6579526"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9f8343433cfb1dae70bee9fccf7923f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#aa9f8343433cfb1dae70bee9fccf7923f">cleanupWorkDir</a> (const char *pccWorkDir)</td></tr>
+<tr class="memdesc:aa9f8343433cfb1dae70bee9fccf7923f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clean up the specified work directory by recursively removing all its contents.  <a href="request__parser_8c.html#aa9f8343433cfb1dae70bee9fccf7923f">More...</a><br /></td></tr>
+<tr class="separator:aa9f8343433cfb1dae70bee9fccf7923f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1923e819111afe7565cb426d6e2cbe5c"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a1923e819111afe7565cb426d6e2cbe5c">createExclusiveWorkDir</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf)</td></tr>
+<tr class="memdesc:a1923e819111afe7565cb426d6e2cbe5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the work directory of a multipart deployment with mkdtemp(): the directory is guaranteed to be new and owned by this request (mode 0700), so it is always safe to remove it on error.  <a href="request__parser_8c.html#a1923e819111afe7565cb426d6e2cbe5c">More...</a><br /></td></tr>
+<tr class="separator:a1923e819111afe7565cb426d6e2cbe5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f402b0ed44ebf1c19c4765e5a9a1c8e"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a0f402b0ed44ebf1c19c4765e5a9a1c8e">extractMimeParam</a> (const char *pccContentType, const char *pccParamName)</td></tr>
+<tr class="memdesc:a0f402b0ed44ebf1c19c4765e5a9a1c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract the value of a parameter from a header such as 'multipart/related; boundary="a;b"; start="&lt;main@cwl&gt;"'.  <a href="request__parser_8c.html#a0f402b0ed44ebf1c19c4765e5a9a1c8e">More...</a><br /></td></tr>
+<tr class="separator:a0f402b0ed44ebf1c19c4765e5a9a1c8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a3aed7b3a11df6a5904860790863b05"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a7a3aed7b3a11df6a5904860790863b05">handleInvalidParameterValue</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccMessage)</td></tr>
+<tr class="memdesc:a7a3aed7b3a11df6a5904860790863b05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raise an OGC "InvalidParameterValue" exception and return -1.  <a href="request__parser_8c.html#a7a3aed7b3a11df6a5904860790863b05">More...</a><br /></td></tr>
+<tr class="separator:a7a3aed7b3a11df6a5904860790863b05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ec54274190cad57375a8e97fa544dd9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a3ec54274190cad57375a8e97fa544dd9">handleInternalError</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccMessage)</td></tr>
+<tr class="memdesc:a3ec54274190cad57375a8e97fa544dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raise an OGC "NoApplicableCode" exception (server-side failure: disk full, out of memory, ...) and return -1.  <a href="request__parser_8c.html#a3ec54274190cad57375a8e97fa544dd9">More...</a><br /></td></tr>
+<tr class="separator:a3ec54274190cad57375a8e97fa544dd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa33ebf55762d0384e66b1fd18e912461"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#aa33ebf55762d0384e66b1fd18e912461">writeAll</a> (int iFd, const char *pccData, size_t stLen)</td></tr>
+<tr class="memdesc:aa33ebf55762d0384e66b1fd18e912461"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the whole buffer to a file descriptor, handling partial writes and EINTR.  <a href="request__parser_8c.html#aa33ebf55762d0384e66b1fd18e912461">More...</a><br /></td></tr>
+<tr class="separator:aa33ebf55762d0384e66b1fd18e912461"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab287da6dce4ca0626d12120c26e1befa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#ab287da6dce4ca0626d12120c26e1befa">handleCwlMultipartDeploy</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccBody, size_t stBodyLen, const char *pccBoundary, const char *pccStartId)</td></tr>
+<tr class="memdesc:ab287da6dce4ca0626d12120c26e1befa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the deployment of a CWL multipart request.  <a href="request__parser_8c.html#ab287da6dce4ca0626d12120c26e1befa">More...</a><br /></td></tr>
+<tr class="separator:ab287da6dce4ca0626d12120c26e1befa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a559d5d5bdfcd0acaabbc4b843b387f70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a559d5d5bdfcd0acaabbc4b843b387f70">&#9670;&nbsp;</a></span>CWL_FAIL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CWL_FAIL</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">kind, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">msg&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>&#160;&#160;&#160;do { iErrKind = (kind); pccErrMsg = (msg); goto cleanup; } while (0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a75d7fd5e62369f59f41375392df17ebe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a75d7fd5e62369f59f41375392df17ebe">&#9670;&nbsp;</a></span>appendMapsToMaps()</h2>
@@ -237,6 +341,60 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa9f8343433cfb1dae70bee9fccf7923f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9f8343433cfb1dae70bee9fccf7923f">&#9670;&nbsp;</a></span>cleanupWorkDir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cleanupWorkDir </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccWorkDir</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clean up the specified work directory by recursively removing all its contents. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccWorkDir</td><td>The path to the work directory to clean up. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a1923e819111afe7565cb426d6e2cbe5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1923e819111afe7565cb426d6e2cbe5c">&#9670;&nbsp;</a></span>createExclusiveWorkDir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* createExclusiveWorkDir </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create the work directory of a multipart deployment with mkdtemp(): the directory is guaranteed to be new and owned by this request (mode 0700), so it is always safe to remove it on error. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>The configuration maps ("main"/"tmpPath", default "/tmp"). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A malloc'ed path of the created directory, or NULL on error. </dd></dl>
+
+</div>
+</div>
 <a id="aeb51685cccb9060eab16b1467fd4a24e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeb51685cccb9060eab16b1467fd4a24e">&#9670;&nbsp;</a></span>defineMissingIdentifier()</h2>
 
@@ -337,6 +495,456 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>xmlXPathObjectPtr containing the resulting nodes set </dd></dl>
+
+</div>
+</div>
+<a id="a0f402b0ed44ebf1c19c4765e5a9a1c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f402b0ed44ebf1c19c4765e5a9a1c8e">&#9670;&nbsp;</a></span>extractMimeParam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* extractMimeParam </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccContentType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccParamName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extract the value of a parameter from a header such as 'multipart/related; boundary="a;b"; start="&lt;main@cwl&gt;"'. </p>
+<p>Handles unquoted values, quoted values containing ';' and backslash-escaped characters inside quoted values. The parameter name is matched exactly (case-insensitively). Angle brackets are NOT removed here.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccContentType</td><td>The content type header string. </td></tr>
+    <tr><td class="paramname">pccParamName</td><td>The name of the parameter to extract. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A malloc'ed string with the unquoted value, or NULL if the parameter is absent, empty, malformed or if the allocation fails. </dd></dl>
+
+</div>
+</div>
+<a id="aff3e9c5e862d38b1183c10c2e15455dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff3e9c5e862d38b1183c10c2e15455dd">&#9670;&nbsp;</a></span>findBoundaryLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char* findBoundaryLine </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBody</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccFrom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccEnd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccDelim</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stDelimLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&#160;</td>
+          <td class="paramname"><em>piIsFinal</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char **&#160;</td>
+          <td class="paramname"><em>ppcAfterLine</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds the next boundary delimiter LINE in a multipart body. </p>
+<p>A delimiter is only accepted if it starts at the beginning of the body or right after a '<br  />
+', and is followed by either "--" (closing delimiter) or optional blanks and a line break. An occurrence of "--boundary" inside the content of a part (or a longer boundary sharing the same prefix) is ignored.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccBody</td><td>Start of the whole body (used to detect "beginning of body"). </td></tr>
+    <tr><td class="paramname">pccFrom</td><td>Where to start searching. </td></tr>
+    <tr><td class="paramname">pccEnd</td><td>End of the body. </td></tr>
+    <tr><td class="paramname">pccDelim</td><td>The delimiter string ("--" + boundary). </td></tr>
+    <tr><td class="paramname">stDelimLen</td><td>Length of the delimiter string. </td></tr>
+    <tr><td class="paramname">piIsFinal</td><td>Set to 1 if the delimiter is the closing one ("--boundary--"). </td></tr>
+    <tr><td class="paramname">ppcAfterLine</td><td>Set to the first byte after the delimiter line. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the start of the delimiter line, or NULL if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a088b7b3f86c7fda6df094f2a95f66393"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a088b7b3f86c7fda6df094f2a95f66393">&#9670;&nbsp;</a></span>findBytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char* findBytes </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccData</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stDataLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccNeedle</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stNeedleLen</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Searches for a sequence of bytes (needle) within a larger block of data. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccData</td><td>Pointer to the start of the data block. </td></tr>
+    <tr><td class="paramname">stDataLen</td><td>Length of the data block. </td></tr>
+    <tr><td class="paramname">pccNeedle</td><td>Pointer to the sequence of bytes to search for. </td></tr>
+    <tr><td class="paramname">stNeedleLen</td><td>Length of the sequence of bytes to search for. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the first occurrence of the sequence within the data block, or NULL if not found. </dd></dl>
+
+</div>
+</div>
+<a id="ac19e5654bb1bdced6f1569ac74a24afd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac19e5654bb1bdced6f1569ac74a24afd">&#9670;&nbsp;</a></span>findHeaderEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static const char* findHeaderEnd </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccStart</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccEnd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t *&#160;</td>
+          <td class="paramname"><em>pstSepLen</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds the end of the headers in a CWL multipart message. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccStart</td><td>Pointer to the start of the buffer containing headers. </td></tr>
+    <tr><td class="paramname">pccEnd</td><td>Pointer to the end of the buffer. </td></tr>
+    <tr><td class="paramname">pstSepLen</td><td>Pointer to a size_t variable where the length of the separator will be stored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the end of the headers, or NULL if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a812614ecb5f1621b10f8975e3d32a8bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a812614ecb5f1621b10f8975e3d32a8bd">&#9670;&nbsp;</a></span>freeCwlParts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void freeCwlParts </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a> *&#160;</td>
+          <td class="paramname"><em>pcpParts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iNbParts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Frees the strings owned by the parts. </p>
+<p>'data' is NOT freed: it points into the body buffer provided by the caller.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pcpParts</td><td>Array of parts. </td></tr>
+    <tr><td class="paramname">iNbParts</td><td>Number of valid entries in the array. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0a1d16a21af7b620cdbd34627220356f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a1d16a21af7b620cdbd34627220356f">&#9670;&nbsp;</a></span>getDirName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* getDirName </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the parent directory of the given path, allocated with malloc. </p>
+<p>The caller is responsible for freeing the returned string.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccPath</td><td>Full path to the file for which the parent directory is to be determined. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Malloc'ed parent directory, or NULL if the allocation fails. </dd></dl>
+
+</div>
+</div>
+<a id="ab287da6dce4ca0626d12120c26e1befa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab287da6dce4ca0626d12120c26e1befa">&#9670;&nbsp;</a></span>handleCwlMultipartDeploy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handleCwlMultipartDeploy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBody</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stBodyLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBoundary</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccStartId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle the deployment of a CWL multipart request. </p>
+<p>Writes every part under an exclusively created work directory and publishes the "cwl-parts" map and "main"/"workDir" in the configuration only once everything has been written successfully. Every error path goes through a single cleanup block.</p>
+<p>Root document contract (RFC 2387):</p><ul>
+<li>if start= is given, it is compared, after removing the optional angle brackets, with the Content-ID of each part (exact match, no "cid:" handling): start="&lt;main@cwl&gt;" selects the part whose header is "Content-ID: &lt;main@cwl&gt;". It must match exactly one part, otherwise the request is rejected;</li>
+<li>if start= is absent, the root is the FIRST part.</li>
+</ul>
+<p>Published in "cwl-parts": name (raw start value, "" if absent), path[i] and file[i] for each part, main (relative name of the root) and mainPath (absolute path of the root). Two parts resolving to the same path, or sharing the same Content-ID, are rejected.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>The configuration maps. </td></tr>
+    <tr><td class="paramname">pccBody</td><td>The body of the multipart request. </td></tr>
+    <tr><td class="paramname">stBodyLen</td><td>The length of the body. </td></tr>
+    <tr><td class="paramname">pccBoundary</td><td>The boundary string for the multipart request. </td></tr>
+    <tr><td class="paramname">pccStartId</td><td>The start parameter value (may be NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure (an OGC exception has been raised). </dd></dl>
+
+</div>
+</div>
+<a id="a3ec54274190cad57375a8e97fa544dd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ec54274190cad57375a8e97fa544dd9">&#9670;&nbsp;</a></span>handleInternalError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handleInternalError </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccMessage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raise an OGC "NoApplicableCode" exception (server-side failure: disk full, out of memory, ...) and return -1. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>The configuration maps. </td></tr>
+    <tr><td class="paramname">pccMessage</td><td>The error message. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Always returns -1. </dd></dl>
+
+</div>
+</div>
+<a id="a7a3aed7b3a11df6a5904860790863b05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a3aed7b3a11df6a5904860790863b05">&#9670;&nbsp;</a></span>handleInvalidParameterValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handleInvalidParameterValue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccMessage</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Raise an OGC "InvalidParameterValue" exception and return -1. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>The configuration maps. </td></tr>
+    <tr><td class="paramname">pccMessage</td><td>The error message. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Always returns -1. </dd></dl>
 
 </div>
 </div>
@@ -446,6 +1054,89 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a5f16854a6462b1666d7a0f69743f4665"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f16854a6462b1666d7a0f69743f4665">&#9670;&nbsp;</a></span>mkdirOne()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int mkdirOne </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Creates one directory; an already existing path is accepted ONLY if it is a real directory (not a file, not a symlink). </p>
+
+</div>
+</div>
+<a id="ac97425c42eb552d6c20bae57b6a417d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac97425c42eb552d6c20bae57b6a417d8">&#9670;&nbsp;</a></span>mkdirRecursive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mkdirRecursive </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recursively create the specified directory and all its missing parent directories. </p>
+<p>Equivalent to "mkdir -p".</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccPath</td><td>The path of the directory to create. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success (or if the directory already exists), -1 on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a846f6e695d818905a1571affe1f04b95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a846f6e695d818905a1571affe1f04b95">&#9670;&nbsp;</a></span>mkdirRecursiveForFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int mkdirRecursiveForFile </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccFilePath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recursively create the parent directory of the specified file path (without creating the file itself). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccFilePath</td><td>The path of the file whose parent directory is to be created. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success (or if the parent directory already exists), -1 on failure. </dd></dl>
+
+</div>
+</div>
 <a id="a56adb590a23afcaba2da139c46ced4a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a56adb590a23afcaba2da139c46ced4a4">&#9670;&nbsp;</a></span>parseCookie()</h2>
 
@@ -530,6 +1221,60 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ad62e7f735d25a8ff464410c251ba6598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad62e7f735d25a8ff464410c251ba6598">&#9670;&nbsp;</a></span>parsePartHeaders()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a> parsePartHeaders </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccHeaderBlock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a> *&#160;</td>
+          <td class="paramname"><em>pcpPart</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses the headers of a multipart part and fills the corresponding fields in the <a class="el" href="request__parser_8h.html#structcwlPart" title="Structure representing a single part of a multipart request.">cwlPart</a> structure. </p>
+<p>A repeated Content-ID, Content-Location or Content-Type header is rejected (ambiguous), and an allocation failure is reported instead of silently dropping the header.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccHeaderBlock</td><td>Pointer to the start of the header block. </td></tr>
+    <tr><td class="paramname">stLen</td><td>Length of the header block. </td></tr>
+    <tr><td class="paramname">pcpPart</td><td>Pointer to the <a class="el" href="request__parser_8h.html#structcwlPart" title="Structure representing a single part of a multipart request.">cwlPart</a> structure to be filled with the parsed headers. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CWL_OK, CWL_ERR_INVALID or CWL_ERR_NOMEM. On error, the strings already stored in pcpPart stay owned by it (freed by freeCwlParts). </dd></dl>
+
+</div>
+</div>
 <a id="a0b033b66a1fdd800cc5b05bca39cefe6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0b033b66a1fdd800cc5b05bca39cefe6">&#9670;&nbsp;</a></span>parseRequest()</h2>
 
@@ -598,6 +1343,282 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a89015b1978df16e25143175b33b961d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89015b1978df16e25143175b33b961d4">&#9670;&nbsp;</a></span>pathStaysUnderWorkDir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int pathStaysUnderWorkDir </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccWorkDir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccFullPath</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify that the parent directory of fullPath resolves under workDir. </p>
+<p>The final file component is NOT checked here: it is created with O_CREAT | O_EXCL | O_NOFOLLOW by the caller, which refuses an existing file or a symlink.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccWorkDir</td><td>The base directory to check against. </td></tr>
+    <tr><td class="paramname">pccFullPath</td><td>The full path to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the parent of fullPath is under workDir, 0 otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a6937632020ccdda7823d0635f6579526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6937632020ccdda7823d0635f6579526">&#9670;&nbsp;</a></span>removeRecursive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int removeRecursive </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Recursively remove the specified file or directory. </p>
+<p>If the path is a directory, all its contents are removed as well.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccPath</td><td>The path to remove. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a2ff8614ad40850a6622a4053f65a8a74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ff8614ad40850a6622a4053f65a8a74">&#9670;&nbsp;</a></span>sanitizeRelativePath()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a> sanitizeRelativePath </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccRawName</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>ppcOut</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sanitize a relative file path. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccRawName</td><td>The raw relative file path to sanitize. </td></tr>
+    <tr><td class="paramname">ppcOut</td><td>Receives a newly allocated "clean" relative path on CWL_OK, NULL otherwise. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CWL_OK, CWL_ERR_INVALID (dangerous or invalid path) or CWL_ERR_NOMEM. </dd></dl>
+
+</div>
+</div>
+<a id="ab69effdf88ecda722500848acf23025e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab69effdf88ecda722500848acf23025e">&#9670;&nbsp;</a></span>splitHeaderLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a> splitHeaderLine </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccLine</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>ppcField</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>ppcValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Splits a header line into its field and value components. </p>
+<p>On CWL_OK, both outputs are either malloc'ed (to be freed by the caller) or both NULL when the line is a folded continuation line, which is ignored.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccLine</td><td>Pointer to the start of the header line. </td></tr>
+    <tr><td class="paramname">stLen</td><td>Length of the header line. </td></tr>
+    <tr><td class="paramname">ppcField</td><td>Receives the field name. </td></tr>
+    <tr><td class="paramname">ppcValue</td><td>Receives the field value. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CWL_OK, CWL_ERR_INVALID (no colon on a non-continuation line) or CWL_ERR_NOMEM. </dd></dl>
+
+</div>
+</div>
+<a id="a8318563531f3276b99745800d6b74f70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8318563531f3276b99745800d6b74f70">&#9670;&nbsp;</a></span>splitMultipartRelated()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a> splitMultipartRelated </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBody</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stBodyLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBoundary</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a>&#160;</td>
+          <td class="paramname"><em>pcpParts</em>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iMaxParts</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&#160;</td>
+          <td class="paramname"><em>piNbParts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Splits a multipart/related body into its constituent parts. </p>
+<p>Delimiters are only recognized as full lines; the closing delimiter ("--boundary--") is required; more than iMaxParts parts is an error (no silent truncation). On failure, everything allocated here is released.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccBody</td><td>Pointer to the start of the body. </td></tr>
+    <tr><td class="paramname">stBodyLen</td><td>Length of the body. </td></tr>
+    <tr><td class="paramname">pccBoundary</td><td>Boundary string used to separate parts. </td></tr>
+    <tr><td class="paramname">pcpParts</td><td>Array of <a class="el" href="request__parser_8h.html#structcwlPart" title="Structure representing a single part of a multipart request.">cwlPart</a> structures to be filled. </td></tr>
+    <tr><td class="paramname">iMaxParts</td><td>Maximum number of parts that can be stored in the parts array. </td></tr>
+    <tr><td class="paramname">piNbParts</td><td>Pointer to an integer where the number of parts found will be stored (0 on failure). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CWL_OK, CWL_ERR_INVALID or CWL_ERR_NOMEM. </dd></dl>
+
+</div>
+</div>
+<a id="a61b33b331026d6bde84742b62b8f8841"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b33b331026d6bde84742b62b8f8841">&#9670;&nbsp;</a></span>stripAngleBrackets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static char* stripAngleBrackets </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccInput</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Strips angle brackets from a string if they exist. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccInput</td><td>The input string. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A newly allocated string without angle brackets, or NULL if the input is NULL or the allocation fails. </dd></dl>
+
+</div>
+</div>
 <a id="a00d6a34cd408de82cb6a8da2521ea88b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a00d6a34cd408de82cb6a8da2521ea88b">&#9670;&nbsp;</a></span>validateRequest()</h2>
 
@@ -662,6 +1683,52 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="caching_8h.html#a1adf501747eec935f6be6c0120e46cbc" title="Effectively run all the HTTP requests in the queue.">runHttpRequests</a> </dd></dl>
+
+</div>
+</div>
+<a id="aa33ebf55762d0384e66b1fd18e912461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa33ebf55762d0384e66b1fd18e912461">&#9670;&nbsp;</a></span>writeAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int writeAll </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iFd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccData</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stLen</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Write the whole buffer to a file descriptor, handling partial writes and EINTR. </p>
+<p>Uses write(2) directly, so FCGI's stdio wrappers are not involved.</p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error. </dd></dl>
 
 </div>
 </div>
@@ -986,7 +2053,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Oct 1 2026 15:39:58 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Oct 23 2026 15:15:33 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

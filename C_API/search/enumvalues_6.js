@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['serverbusy_1787',['ServerBusy',['../service_8h.html#a54265d1c175de2cf359d40bbf9a563bda70449a27721e962f7faea44466bfb57b',1,'service.h']]],
-  ['sizeexceeded_1788',['SizeExceeded',['../service_8h.html#a54265d1c175de2cf359d40bbf9a563bda5d61aebf99c1504f71021fdbde563570',1,'service.h']]],
-  ['statusok_1789',['StatusOK',['../service_8h.html#a54265d1c175de2cf359d40bbf9a563bdac2100e382b4b426b38bf06e5f738a080',1,'service.h']]],
-  ['storagenotsupported_1790',['StorageNotSupported',['../service_8h.html#a54265d1c175de2cf359d40bbf9a563bdabfc250500393c875f13526fc89e33dc6',1,'service.h']]]
+  ['resultnotready_1854',['ResultNotReady',['../service_8h.html#a54265d1c175de2cf359d40bbf9a563bdad5450109ac09fb4d93d993f7159e4344',1,'service.h']]]
 ];

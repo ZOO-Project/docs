@@ -62,6 +62,9 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
 <div class="title">request_parser.h File Reference</div>  </div>
@@ -74,6 +77,34 @@ $(function() {
 </div>
 <p><a href="request__parser_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:structcwlPart"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#structcwlPart">cwlPart</a></td></tr>
+<tr class="memdesc:structcwlPart"><td class="mdescLeft">&#160;</td><td class="mdescRight">Structure representing a single part of a multipart request.  <a href="request__parser_8h.html#structcwlPart">More...</a><br /></td></tr>
+<tr class="separator:structcwlPart"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a1ca0c1850cf9c7bfa4e0fc8abdf0e2d4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a1ca0c1850cf9c7bfa4e0fc8abdf0e2d4">CWL_MAX_PARTS</a>&#160;&#160;&#160;64</td></tr>
+<tr class="separator:a1ca0c1850cf9c7bfa4e0fc8abdf0e2d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab067201ff4557b6dc98c2fb9c543cd16"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#ab067201ff4557b6dc98c2fb9c543cd16">CWL_MAX_BODY_SIZE</a>&#160;&#160;&#160;(16UL * 1024UL * 1024UL)</td></tr>
+<tr class="separator:ab067201ff4557b6dc98c2fb9c543cd16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6400c9d896a938aae20d7d744d6c77dd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a6400c9d896a938aae20d7d744d6c77dd">CWL_MAX_HEADER_BLOCK</a>&#160;&#160;&#160;16384</td></tr>
+<tr class="separator:a6400c9d896a938aae20d7d744d6c77dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d0e61889c812a91067d691faeafac9b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a2d0e61889c812a91067d691faeafac9b">CWL_MAX_BOUNDARY_LEN</a>&#160;&#160;&#160;70   /* RFC 2046 */</td></tr>
+<tr class="separator:a2d0e61889c812a91067d691faeafac9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82d4d551b214905742c9e045185d352a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a82d4d551b214905742c9e045185d352a">O_NOFOLLOW</a>&#160;&#160;&#160;0</td></tr>
+<tr class="separator:a82d4d551b214905742c9e045185d352a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:aecfa4101d2ea633964d445f34fb5a556"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a> { <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556a19485db8338e7c0a4d5b24a6cd24e37d">CWL_OK</a> = 0, 
+<a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556ac5844c4c4d97a59bf0d8ce7a5d71f937">CWL_ERR_INVALID</a> = 1, 
+<a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556a425cbcbd85186062af6cdeb7ea6ef320">CWL_ERR_NOMEM</a> = 2
+ }</td></tr>
+<tr class="memdesc:aecfa4101d2ea633964d445f34fb5a556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of the parsing helpers.  <a href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">More...</a><br /></td></tr>
+<tr class="separator:aecfa4101d2ea633964d445f34fb5a556"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a63ebee544b25aa03683b33c90ebeaa85"><td class="memItemLeft" align="right" valign="top">xmlXPathObjectPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a63ebee544b25aa03683b33c90ebeaa85">extractFromDoc</a> (xmlDocPtr, const char *)</td></tr>
@@ -118,7 +149,157 @@ Functions</h2></td></tr>
 <tr class="memitem:a4d8df541b745fd8722db0b23082f319b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a4d8df541b745fd8722db0b23082f319b">parseInputHttpRequests</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *, <a class="el" href="service_8h.html#structmaps">maps</a> *, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *)</td></tr>
 <tr class="memdesc:a4d8df541b745fd8722db0b23082f319b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse all the http requests possibily attached to inputs and, add them to the request queue.  <a href="request__parser_8h.html#a4d8df541b745fd8722db0b23082f319b">More...</a><br /></td></tr>
 <tr class="separator:a4d8df541b745fd8722db0b23082f319b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84c8fe2f6a8393084eafcc648fa9b3a3"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#a84c8fe2f6a8393084eafcc648fa9b3a3">extractMimeParam</a> (const char *contentType, const char *paramName)</td></tr>
+<tr class="memdesc:a84c8fe2f6a8393084eafcc648fa9b3a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract the value of a parameter from a header such as 'multipart/related; boundary="a;b"; start="&lt;main@cwl&gt;"'.  <a href="request__parser_8h.html#a84c8fe2f6a8393084eafcc648fa9b3a3">More...</a><br /></td></tr>
+<tr class="separator:a84c8fe2f6a8393084eafcc648fa9b3a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad664b0ec92d3164ed8172e7ed8c86471"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8h.html#ad664b0ec92d3164ed8172e7ed8c86471">handleCwlMultipartDeploy</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *, const char *, size_t, const char *, const char *)</td></tr>
+<tr class="memdesc:ad664b0ec92d3164ed8172e7ed8c86471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the deployment of a CWL multipart request.  <a href="request__parser_8h.html#ad664b0ec92d3164ed8172e7ed8c86471">More...</a><br /></td></tr>
+<tr class="separator:ad664b0ec92d3164ed8172e7ed8c86471"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<hr/><h2 class="groupheader">Data Structure Documentation</h2>
+<a name="structcwlPart" id="structcwlPart"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#structcwlPart">&#9670;&nbsp;</a></span>cwlPart</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct cwlPart</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="textblock"><p>Structure representing a single part of a multipart request. </p>
+<p>This structure holds metadata and content for each part of a multipart request. It is used when handling multipart requests, such as CWL multipart deploys. Each part contains its Content-ID, proposed relative path, MIME type, and the actual data. The data pointer points into the original body buffer and should not be freed separately. The length field indicates the size of the data buffer. </p>
+</div><table class="fieldtable">
+<tr><th colspan="3">Data Fields</th></tr>
+<tr><td class="fieldtype">
+<a id="a4480eb7e808bb7496d50f96cf799e3e0"></a>char *</td>
+<td class="fieldname">
+contentId</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a81785ddbcfb42396ebae1ad2a661bfa1"></a>char *</td>
+<td class="fieldname">
+contentLocation</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a94224cdb61cf7724ccbce9720dce15d7"></a>char *</td>
+<td class="fieldname">
+contentType</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="aeac8ad03252a5eeb5ce1b7af0596c772"></a>const char *</td>
+<td class="fieldname">
+data</td>
+<td class="fielddoc">
+</td></tr>
+<tr><td class="fieldtype">
+<a id="a5e3eb8f78feb51837b9f3ae2d0d811af"></a>size_t</td>
+<td class="fieldname">
+len</td>
+<td class="fielddoc">
+</td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="ab067201ff4557b6dc98c2fb9c543cd16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab067201ff4557b6dc98c2fb9c543cd16">&#9670;&nbsp;</a></span>CWL_MAX_BODY_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CWL_MAX_BODY_SIZE&#160;&#160;&#160;(16UL * 1024UL * 1024UL)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d0e61889c812a91067d691faeafac9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d0e61889c812a91067d691faeafac9b">&#9670;&nbsp;</a></span>CWL_MAX_BOUNDARY_LEN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CWL_MAX_BOUNDARY_LEN&#160;&#160;&#160;70   /* RFC 2046 */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6400c9d896a938aae20d7d744d6c77dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6400c9d896a938aae20d7d744d6c77dd">&#9670;&nbsp;</a></span>CWL_MAX_HEADER_BLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CWL_MAX_HEADER_BLOCK&#160;&#160;&#160;16384</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1ca0c1850cf9c7bfa4e0fc8abdf0e2d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ca0c1850cf9c7bfa4e0fc8abdf0e2d4">&#9670;&nbsp;</a></span>CWL_MAX_PARTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CWL_MAX_PARTS&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a82d4d551b214905742c9e045185d352a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82d4d551b214905742c9e045185d352a">&#9670;&nbsp;</a></span>O_NOFOLLOW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define O_NOFOLLOW&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="aecfa4101d2ea633964d445f34fb5a556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecfa4101d2ea633964d445f34fb5a556">&#9670;&nbsp;</a></span>cwlStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="request__parser_8h.html#aecfa4101d2ea633964d445f34fb5a556">cwlStatus</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Result of the parsing helpers. </p>
+<p>NOMEM is kept distinct from INVALID so that an allocation failure is reported as a server error, not as a bad request. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aecfa4101d2ea633964d445f34fb5a556a19485db8338e7c0a4d5b24a6cd24e37d"></a>CWL_OK&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aecfa4101d2ea633964d445f34fb5a556ac5844c4c4d97a59bf0d8ce7a5d71f937"></a>CWL_ERR_INVALID&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="aecfa4101d2ea633964d445f34fb5a556a425cbcbd85186062af6cdeb7ea6ef320"></a>CWL_ERR_NOMEM&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ab017df7d3e44fa0d4abe1335fefd286e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab017df7d3e44fa0d4abe1335fefd286e">&#9670;&nbsp;</a></span>appendMapsToMaps()</h2>
@@ -292,6 +473,110 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>xmlXPathObjectPtr containing the resulting nodes set </dd></dl>
+
+</div>
+</div>
+<a id="a84c8fe2f6a8393084eafcc648fa9b3a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84c8fe2f6a8393084eafcc648fa9b3a3">&#9670;&nbsp;</a></span>extractMimeParam()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* extractMimeParam </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccContentType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccParamName</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Extract the value of a parameter from a header such as 'multipart/related; boundary="a;b"; start="&lt;main@cwl&gt;"'. </p>
+<p>Handles unquoted values, quoted values containing ';' and backslash-escaped characters inside quoted values. The parameter name is matched exactly (case-insensitively). Angle brackets are NOT removed here.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccContentType</td><td>The content type header string. </td></tr>
+    <tr><td class="paramname">pccParamName</td><td>The name of the parameter to extract. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A malloc'ed string with the unquoted value, or NULL if the parameter is absent, empty, malformed or if the allocation fails. </dd></dl>
+
+</div>
+</div>
+<a id="ad664b0ec92d3164ed8172e7ed8c86471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad664b0ec92d3164ed8172e7ed8c86471">&#9670;&nbsp;</a></span>handleCwlMultipartDeploy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handleCwlMultipartDeploy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBody</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>stBodyLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccBoundary</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccStartId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Handle the deployment of a CWL multipart request. </p>
+<p>Writes every part under an exclusively created work directory and publishes the "cwl-parts" map and "main"/"workDir" in the configuration only once everything has been written successfully. Every error path goes through a single cleanup block.</p>
+<p>Root document contract (RFC 2387):</p><ul>
+<li>if start= is given, it is compared, after removing the optional angle brackets, with the Content-ID of each part (exact match, no "cid:" handling): start="&lt;main@cwl&gt;" selects the part whose header is "Content-ID: &lt;main@cwl&gt;". It must match exactly one part, otherwise the request is rejected;</li>
+<li>if start= is absent, the root is the FIRST part.</li>
+</ul>
+<p>Published in "cwl-parts": name (raw start value, "" if absent), path[i] and file[i] for each part, main (relative name of the root) and mainPath (absolute path of the root). Two parts resolving to the same path, or sharing the same Content-ID, are rejected.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>The configuration maps. </td></tr>
+    <tr><td class="paramname">pccBody</td><td>The body of the multipart request. </td></tr>
+    <tr><td class="paramname">stBodyLen</td><td>The length of the body. </td></tr>
+    <tr><td class="paramname">pccBoundary</td><td>The boundary string for the multipart request. </td></tr>
+    <tr><td class="paramname">pccStartId</td><td>The start parameter value (may be NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure (an OGC exception has been raised). </dd></dl>
 
 </div>
 </div>
@@ -881,7 +1166,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Oct 1 2026 15:39:58 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Oct 23 2026 15:15:33 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

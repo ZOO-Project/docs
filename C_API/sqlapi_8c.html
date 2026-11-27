@@ -96,6 +96,12 @@ Functions</h2></td></tr>
 <tr class="memitem:afbd59495094a70301979f581eb0551fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#afbd59495094a70301979f581eb0551fd">end_sql</a> ()</td></tr>
 <tr class="memdesc:afbd59495094a70301979f581eb0551fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call OGRCleanupAll.  <a href="sqlapi_8c.html#afbd59495094a70301979f581eb0551fd">More...</a><br /></td></tr>
 <tr class="separator:afbd59495094a70301979f581eb0551fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac10564a736bf60978ea24529bfa08c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#aac10564a736bf60978ea24529bfa08c2">isSafeUserName</a> (const char *pccValue)</td></tr>
+<tr class="memdesc:aac10564a736bf60978ea24529bfa08c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a given username is safe.  <a href="sqlapi_8c.html#aac10564a736bf60978ea24529bfa08c2">More...</a><br /></td></tr>
+<tr class="separator:aac10564a736bf60978ea24529bfa08c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66f28b24141bd775855e2ae739ab9aac"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#a66f28b24141bd775855e2ae739ab9aac">checkUserName</a> (<a class="el" href="service_8h.html#structmap">map</a> *pmUserName)</td></tr>
+<tr class="memdesc:a66f28b24141bd775855e2ae739ab9aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a given username is safe.  <a href="sqlapi_8c.html#a66f28b24141bd775855e2ae739ab9aac">More...</a><br /></td></tr>
+<tr class="separator:a66f28b24141bd775855e2ae739ab9aac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a519c988330baf4f3378ee44018f2bf4f"><td class="memItemLeft" align="right" valign="top">OGRLayer *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#a519c988330baf4f3378ee44018f2bf4f">fetchSql</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, int iConnectionId, const char *pcSqlQuery)</td></tr>
 <tr class="memdesc:a519c988330baf4f3378ee44018f2bf4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetch a tuple set by executing a SQL query to the Database Backend.  <a href="sqlapi_8c.html#a519c988330baf4f3378ee44018f2bf4f">More...</a><br /></td></tr>
 <tr class="separator:a519c988330baf4f3378ee44018f2bf4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -195,6 +201,33 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="sqlapi_8c.html#a8b93401b595f8151a09871de9c617932" title="Create a GDAL / OGR string for connecting to the db backend.">createInitString</a> </dd></dl>
+
+</div>
+</div>
+<a id="a66f28b24141bd775855e2ae739ab9aac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66f28b24141bd775855e2ae739ab9aac">&#9670;&nbsp;</a></span>checkUserName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int checkUserName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmap">map</a> *&#160;</td>
+          <td class="paramname"><em>pmUserName</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify that a given username is safe. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmUserName</td><td>the map containing the username to verify </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the username is safe, 0 otherwise </dd></dl>
 
 </div>
 </div>
@@ -504,6 +537,33 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aac10564a736bf60978ea24529bfa08c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac10564a736bf60978ea24529bfa08c2">&#9670;&nbsp;</a></span>isSafeUserName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int isSafeUserName </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccValue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify that a given username is safe. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccValue</td><td>the username to verify </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the username is safe, 0 otherwise </dd></dl>
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
 <a id="a3fa7eb381cd660cbd7648a0b05336bd5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3fa7eb381cd660cbd7648a0b05336bd5">&#9670;&nbsp;</a></span>poZooResultSet</h2>
@@ -540,7 +600,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Nov 3 2026 17:26:04 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Nov 27 2026 09:25:14 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

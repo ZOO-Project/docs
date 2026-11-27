@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['registry_1010',['registry',['../service_8h.html#structregistry',1,'']]]
+  ['registry_1012',['registry',['../service_8h.html#structregistry',1,'']]]
 ];

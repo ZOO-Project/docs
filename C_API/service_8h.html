@@ -274,6 +274,9 @@ Macros</h2></td></tr>
 <tr class="memitem:a866efcd4e07e48eec8d78ac18228cb98"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#a866efcd4e07e48eec8d78ac18228cb98">_ZOO_DEBUG</a>(message,  pccFile,  pccFunc,  iLine)</td></tr>
 <tr class="memdesc:a866efcd4e07e48eec8d78ac18228cb98"><td class="mdescLeft">&#160;</td><td class="mdescRight">The _ZOO_DEBUG macro print a message with date time, process id (UNIX pid), file name, function name, and line number.  <a href="service_8h.html#a866efcd4e07e48eec8d78ac18228cb98">More...</a><br /></td></tr>
 <tr class="separator:a866efcd4e07e48eec8d78ac18228cb98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bf6611e0449156c9dc332d4b229dde2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#a1bf6611e0449156c9dc332d4b229dde2">ZOO_SESSID_MAX_LENGTH</a>&#160;&#160;&#160;128</td></tr>
+<tr class="memdesc:a1bf6611e0449156c9dc332d4b229dde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The maximum length of a session identifier (cookie value)  <a href="service_8h.html#a1bf6611e0449156c9dc332d4b229dde2">More...</a><br /></td></tr>
+<tr class="separator:a1bf6611e0449156c9dc332d4b229dde2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a22187317320e774cb8e603969de63b19"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#a22187317320e774cb8e603969de63b19">ELEMENTS_SIZE</a>&#160;&#160;&#160;(sizeof(char*)+(((2*sizeof(char*))+sizeof(<a class="el" href="service_8h.html#structmaps">maps</a>*))*3)+sizeof(char*)+((sizeof(<a class="el" href="service_8h.html#structmap">map</a>*) + sizeof(<a class="el" href="service_8h.html#structiotype">iotype</a>*))*2)+(2*sizeof(<a class="el" href="service_8h.html#structelements">elements</a>*)))</td></tr>
 <tr class="memdesc:a22187317320e774cb8e603969de63b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">The memory size to create an elements.  <a href="service_8h.html#a22187317320e774cb8e603969de63b19">More...</a><br /></td></tr>
 <tr class="separator:a22187317320e774cb8e603969de63b19"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -590,6 +593,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a988f82a62fc81197117daed247cbeaae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#a988f82a62fc81197117daed247cbeaae">isValidUuid</a> (const char *)</td></tr>
 <tr class="memdesc:a988f82a62fc81197117daed247cbeaae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid UUID in the standard format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (36 characters, including hyphens)  <a href="service_8h.html#a988f82a62fc81197117daed247cbeaae">More...</a><br /></td></tr>
 <tr class="separator:a988f82a62fc81197117daed247cbeaae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea75ef4120fbe710267243f0a622a4cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#aea75ef4120fbe710267243f0a622a4cd">isValidSessionId</a> (const char *)</td></tr>
+<tr class="memdesc:aea75ef4120fbe710267243f0a622a4cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid session identifier.  <a href="service_8h.html#aea75ef4120fbe710267243f0a622a4cd">More...</a><br /></td></tr>
+<tr class="separator:aea75ef4120fbe710267243f0a622a4cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf5944bdece3b9581d92c384a590143f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#abf5944bdece3b9581d92c384a590143f">allocateMapValue</a> (<a class="el" href="service_8h.html#structmap">map</a> *node, size_t num_bytes)</td></tr>
 <tr class="separator:abf5944bdece3b9581d92c384a590143f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaecee60bdcb4cf22a4cc1ecace6c256d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8h.html#aaecee60bdcb4cf22a4cc1ecace6c256d">getValueFromMaps</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *, const char *)</td></tr>
@@ -2004,6 +2010,23 @@ the next registry pointer </td></tr>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="service_8h.html#a07fdb46fdcbd9ff1f4570dcf731869f5">_ZOO_LOG_MSG</a> </dd></dl>
+
+</div>
+</div>
+<a id="a1bf6611e0449156c9dc332d4b229dde2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bf6611e0449156c9dc332d4b229dde2">&#9670;&nbsp;</a></span>ZOO_SESSID_MAX_LENGTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ZOO_SESSID_MAX_LENGTH&#160;&#160;&#160;128</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The maximum length of a session identifier (cookie value) </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="service_8h.html#aea75ef4120fbe710267243f0a622a4cd" title="Verify if a string is a valid session identifier.">isValidSessionId</a> </dd></dl>
 
 </div>
 </div>
@@ -4689,6 +4712,38 @@ the next registry pointer </td></tr>
 
 </div>
 </div>
+<a id="aea75ef4120fbe710267243f0a622a4cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea75ef4120fbe710267243f0a622a4cd">&#9670;&nbsp;</a></span>isValidSessionId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> int isValidSessionId </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccSessId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify if a string is a valid session identifier. </p>
+<p>A session identifier comes from a client-controlled cookie and is used to build the session file path (&lt;sessPath&gt;/sess_&lt;SESSID&gt;.cfg). To prevent buffer overflows and path traversal, it must:</p><ul>
+<li>be non-NULL and non-empty,</li>
+<li>not exceed ZOO_SESSID_MAX_LENGTH characters,</li>
+<li>only contain characters from [A-Za-z0-9_-].</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccSessId</td><td>the string to validate (null-terminated) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the session identifier is valid, 0 otherwise </dd></dl>
+
+</div>
+</div>
 <a id="a988f82a62fc81197117daed247cbeaae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a988f82a62fc81197117daed247cbeaae">&#9670;&nbsp;</a></span>isValidUuid()</h2>
 
@@ -5562,7 +5617,7 @@ the next registry pointer </td></tr>
 <div class="ttc" id="aservice_8h_html_a3180e0b7ab563c6c8bd9ad4f4ebd265b"><div class="ttname"><a href="service_8h.html#a3180e0b7ab563c6c8bd9ad4f4ebd265b">iMinZooLogLevel</a></div><div class="ttdeci">int iMinZooLogLevel</div><div class="ttdoc">The minimal global log level is used to filter messages based on their severity.</div><div class="ttdef"><b>Definition:</b> service.c:35</div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 27 2026 09:25:14 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Nov 27 2026 11:31:39 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

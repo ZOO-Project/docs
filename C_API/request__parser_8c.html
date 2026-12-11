@@ -86,6 +86,12 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:aa8e5f0cedfb84af7803732b72872dff6"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#aa8e5f0cedfb84af7803732b72872dff6">matchPathTemplate</a> (const char *pccTemplate, const char *pccPath)</td></tr>
+<tr class="memdesc:aa8e5f0cedfb84af7803732b72872dff6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare a concrete path with a path template, segment by segment.  <a href="request__parser_8c.html#aa8e5f0cedfb84af7803732b72872dff6">More...</a><br /></td></tr>
+<tr class="separator:aa8e5f0cedfb84af7803732b72872dff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52e055a32cae2941fffae307299d8e87"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a52e055a32cae2941fffae307299d8e87">getOpenApiPathTemplate</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccPath)</td></tr>
+<tr class="memdesc:a52e055a32cae2941fffae307299d8e87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the OpenAPI path template matching the given path.  <a href="request__parser_8c.html#a52e055a32cae2941fffae307299d8e87">More...</a><br /></td></tr>
+<tr class="separator:a52e055a32cae2941fffae307299d8e87"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69873339c0b02f67cbb71bc5ced91e82"><td class="memItemLeft" align="right" valign="top">xmlXPathObjectPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a69873339c0b02f67cbb71bc5ced91e82">extractFromDoc</a> (xmlDocPtr doc, const char *pccSearch)</td></tr>
 <tr class="memdesc:a69873339c0b02f67cbb71bc5ced91e82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply XPath Expression on XML document.  <a href="request__parser_8c.html#a69873339c0b02f67cbb71bc5ced91e82">More...</a><br /></td></tr>
 <tr class="separator:a69873339c0b02f67cbb71bc5ced91e82"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -807,6 +813,44 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a52e055a32cae2941fffae307299d8e87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52e055a32cae2941fffae307299d8e87">&#9670;&nbsp;</a></span>getOpenApiPathTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* getOpenApiPathTemplate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the OpenAPI path template matching the given path. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the configuration maps containing the OpenAPI paths </td></tr>
+    <tr><td class="paramname">pccPath</td><td>the actual path to match </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the matching path template, or NULL if no match is found </dd></dl>
+
+</div>
+</div>
 <a id="ab287da6dce4ca0626d12120c26e1befa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab287da6dce4ca0626d12120c26e1befa">&#9670;&nbsp;</a></span>handleCwlMultipartDeploy()</h2>
 
@@ -1051,6 +1095,53 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure </dd></dl>
 <p>Parsing outputs provided as KVP</p>
 <p>Put each Output into the outputs_as_text array</p>
+
+</div>
+</div>
+<a id="aa8e5f0cedfb84af7803732b72872dff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8e5f0cedfb84af7803732b72872dff6">&#9670;&nbsp;</a></span>matchPathTemplate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int matchPathTemplate </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccTemplate</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPath</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare a concrete path with a path template, segment by segment. </p>
+<p>A template segment written as {name} matches any non-empty segment, any other segment must be identical.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccTemplate</td><td>the path template (ie. "processes/{processID}/execution") </td></tr>
+    <tr><td class="paramname">pccPath</td><td>the actual path (ie. "processes/toto/execution") </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the path matches the template, 0 otherwise </dd></dl>
 
 </div>
 </div>
@@ -2053,7 +2144,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 27 2026 17:52:38 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Dec 11 2026 15:59:42 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

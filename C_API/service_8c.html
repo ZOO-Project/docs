@@ -62,6 +62,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle">
@@ -72,14 +73,28 @@ $(function() {
 <code>#include &lt;ctime&gt;</code><br />
 <code>#include &lt;chrono&gt;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:aa85649c993ee6e8c8fcd2816ad890491"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#aa85649c993ee6e8c8fcd2816ad890491">ZOO_ALNUM_CHARS</a>&#160;&#160;&#160;&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&quot;</td></tr>
+<tr class="separator:aa85649c993ee6e8c8fcd2816ad890491"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a5b65a38d76c28756ef56e84f9e1b6c59"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a5b65a38d76c28756ef56e84f9e1b6c59">isValidUuid</a> (const char *pccUuid)</td></tr>
 <tr class="memdesc:a5b65a38d76c28756ef56e84f9e1b6c59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid UUID in the standard format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx (36 characters, including hyphens)  <a href="service_8c.html#a5b65a38d76c28756ef56e84f9e1b6c59">More...</a><br /></td></tr>
 <tr class="separator:a5b65a38d76c28756ef56e84f9e1b6c59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a753eebe15bdbf8933e570a753bed0cdf"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a753eebe15bdbf8933e570a753bed0cdf">isValidToken</a> (const char *pccValue, size_t iMaxLen, const char *pccAllowed)</td></tr>
+<tr class="memdesc:a753eebe15bdbf8933e570a753bed0cdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a string is non-empty, not longer than iMaxLen and only contains characters from pccAllowed.  <a href="service_8c.html#a753eebe15bdbf8933e570a753bed0cdf">More...</a><br /></td></tr>
+<tr class="separator:a753eebe15bdbf8933e570a753bed0cdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3afeb356671613322cb6d9033eeb1fd8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a3afeb356671613322cb6d9033eeb1fd8">isValidSessionId</a> (const char *pccSessId)</td></tr>
 <tr class="memdesc:a3afeb356671613322cb6d9033eeb1fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid session identifier.  <a href="service_8c.html#a3afeb356671613322cb6d9033eeb1fd8">More...</a><br /></td></tr>
 <tr class="separator:a3afeb356671613322cb6d9033eeb1fd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a009f148423d095d490a0dc8d91ae774a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a009f148423d095d490a0dc8d91ae774a">isValidProcessId</a> (const char *pccPid)</td></tr>
+<tr class="memdesc:a009f148423d095d490a0dc8d91ae774a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid process identifier.  <a href="service_8c.html#a009f148423d095d490a0dc8d91ae774a">More...</a><br /></td></tr>
+<tr class="separator:a009f148423d095d490a0dc8d91ae774a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a560336d0776a07269a37e5017078a1c1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a560336d0776a07269a37e5017078a1c1">isValidDateTime</a> (const char *pccDateTime)</td></tr>
+<tr class="memdesc:a560336d0776a07269a37e5017078a1c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid date-time.  <a href="service_8c.html#a560336d0776a07269a37e5017078a1c1">More...</a><br /></td></tr>
+<tr class="separator:a560336d0776a07269a37e5017078a1c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2e59a19dc2bdd3401666ccb1dc2fbef7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a2e59a19dc2bdd3401666ccb1dc2fbef7">setMinZooLogLevel</a> (char *pcLevel)</td></tr>
 <tr class="memdesc:a2e59a19dc2bdd3401666ccb1dc2fbef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the minimum log level for ZOO-Kernel.  <a href="service_8c.html#a2e59a19dc2bdd3401666ccb1dc2fbef7">More...</a><br /></td></tr>
 <tr class="separator:a2e59a19dc2bdd3401666ccb1dc2fbef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -333,6 +348,21 @@ Variables</h2></td></tr>
 <tr class="memdesc:a3180e0b7ab563c6c8bd9ad4f4ebd265b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The minimal global log level is used to filter messages based on their severity.  <a href="service_8c.html#a3180e0b7ab563c6c8bd9ad4f4ebd265b">More...</a><br /></td></tr>
 <tr class="separator:a3180e0b7ab563c6c8bd9ad4f4ebd265b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="aa85649c993ee6e8c8fcd2816ad890491"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa85649c993ee6e8c8fcd2816ad890491">&#9670;&nbsp;</a></span>ZOO_ALNUM_CHARS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ZOO_ALNUM_CHARS&#160;&#160;&#160;&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a824d9ef61c582fa4a38f3756527329b8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a824d9ef61c582fa4a38f3756527329b8">&#9670;&nbsp;</a></span>__ZOO_LOG_MSG()</h2>
@@ -2771,6 +2801,70 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a560336d0776a07269a37e5017078a1c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a560336d0776a07269a37e5017078a1c1">&#9670;&nbsp;</a></span>isValidDateTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int isValidDateTime </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccDateTime</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify if a string is a valid date-time. </p>
+<p>A date-time string must:</p><ul>
+<li>be non-NULL and non-empty,</li>
+<li>not exceed 64 characters,</li>
+<li>only contain characters from [0-9TtZz:.+- ].</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccDateTime</td><td>the string to validate (null-terminated) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the date-time string is valid, 0 otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a009f148423d095d490a0dc8d91ae774a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a009f148423d095d490a0dc8d91ae774a">&#9670;&nbsp;</a></span>isValidProcessId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int isValidProcessId </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccPid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify if a string is a valid process identifier. </p>
+<p>A process identifier is used to uniquely identify a process within the system. It must:</p><ul>
+<li>be non-NULL and non-empty,</li>
+<li>not exceed 256 characters,</li>
+<li>only contain characters from [A-Za-z0-9._:-].</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccPid</td><td>the string to validate (null-terminated) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the process identifier is valid, 0 otherwise </dd></dl>
+
+</div>
+</div>
 <a id="a3afeb356671613322cb6d9033eeb1fd8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3afeb356671613322cb6d9033eeb1fd8">&#9670;&nbsp;</a></span>isValidSessionId()</h2>
 
@@ -2800,6 +2894,59 @@ Variables</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if the session identifier is valid, 0 otherwise </dd></dl>
+
+</div>
+</div>
+<a id="a753eebe15bdbf8933e570a753bed0cdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a753eebe15bdbf8933e570a753bed0cdf">&#9670;&nbsp;</a></span>isValidToken()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int isValidToken </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>iMaxLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccAllowed</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify that a string is non-empty, not longer than iMaxLen and only contains characters from pccAllowed. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccValue</td><td>the string to validate (null-terminated) </td></tr>
+    <tr><td class="paramname">iMaxLen</td><td>the maximum allowed length of the string </td></tr>
+    <tr><td class="paramname">pccAllowed</td><td>a string containing all allowed characters </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the string is valid, 0 otherwise </dd></dl>
 
 </div>
 </div>
@@ -3426,7 +3573,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Nov 27 2026 17:52:38 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Dec 11 2026 15:59:42 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

@@ -97,6 +97,9 @@ Data Structures</h2></td></tr>
 Macros</h2></td></tr>
 <tr class="memitem:a60d6a5ff7d7c74135c525acb9e8ee7a1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ulinet_8h.html#a60d6a5ff7d7c74135c525acb9e8ee7a1">MAX_REQ</a>&#160;&#160;&#160;50</td></tr>
 <tr class="separator:a60d6a5ff7d7c74135c525acb9e8ee7a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ae4096541f48decab203afade15e16e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ulinet_8h.html#a0ae4096541f48decab203afade15e16e">QUEUE_FULL</a>(h)&#160;&#160;&#160;((h)-&gt;nb &gt;= <a class="el" href="ulinet_8h.html#a60d6a5ff7d7c74135c525acb9e8ee7a1">MAX_REQ</a> - 1)</td></tr>
+<tr class="memdesc:a0ae4096541f48decab203afade15e16e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the request queue is full.  <a href="ulinet_8h.html#a0ae4096541f48decab203afade15e16e">More...</a><br /></td></tr>
+<tr class="separator:a0ae4096541f48decab203afade15e16e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7bb666d04081ac36d08aa2603bf252cd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ulinet_8h.html#a7bb666d04081ac36d08aa2603bf252cd">INTERNET_OPEN_TYPE_DIRECT</a>&#160;&#160;&#160;0</td></tr>
 <tr class="separator:a7bb666d04081ac36d08aa2603bf252cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa985d1ddf25fe0ec1f842996213606b2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ulinet_8h.html#aa985d1ddf25fe0ec1f842996213606b2">INTERNET_OPEN_TYPE_PRECONFIG</a>&#160;&#160;&#160;1</td></tr>
@@ -620,6 +623,26 @@ request in the queue </td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ae4096541f48decab203afade15e16e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ae4096541f48decab203afade15e16e">&#9670;&nbsp;</a></span>QUEUE_FULL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define QUEUE_FULL</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">h</td><td>)</td>
+          <td>&#160;&#160;&#160;((h)-&gt;nb &gt;= <a class="el" href="ulinet_8h.html#a60d6a5ff7d7c74135c525acb9e8ee7a1">MAX_REQ</a> - 1)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the request queue is full. </p>
 
 </div>
 </div>
@@ -1394,7 +1417,7 @@ request in the queue </td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 15:59:43 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue Dec 15 2026 11:28:25 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

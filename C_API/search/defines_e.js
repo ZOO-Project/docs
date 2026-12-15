@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['registry_5fsize_1941',['REGISTRY_SIZE',['../service_8h.html#a56b4909adf7b15ea587d4f34bd639afa',1,'service.h']]],
-  ['ruby_5fglobal_5fsetup_1942',['RUBY_GLOBAL_SETUP',['../service__internal__ruby_8h.html#a5ba10ba8b1273a0196f50694f049f6ea',1,'service_internal_ruby.h']]]
+  ['queue_5ffull_1946',['QUEUE_FULL',['../ulinet_8h.html#a0ae4096541f48decab203afade15e16e',1,'ulinet.h']]]
 ];

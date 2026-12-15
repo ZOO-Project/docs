@@ -101,6 +101,12 @@ Functions</h2></td></tr>
 <tr class="memitem:a4617c27342ab156f1edbe13f646e7a6b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a4617c27342ab156f1edbe13f646e7a6b">ensureDecodedBase64</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsInput)</td></tr>
 <tr class="memdesc:a4617c27342ab156f1edbe13f646e7a6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make sure that each value encoded in base64 in a maps is decoded.  <a href="request__parser_8c.html#a4617c27342ab156f1edbe13f646e7a6b">More...</a><br /></td></tr>
 <tr class="separator:a4617c27342ab156f1edbe13f646e7a6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2be79a69ae9cfd7986035cda761f6077"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a2be79a69ae9cfd7986035cda761f6077">countKvpTokens</a> (const char *pccValue, char cSeparator)</td></tr>
+<tr class="memdesc:a2be79a69ae9cfd7986035cda761f6077"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count the tokens that strtok() will return when splitting a string on a single separator character.  <a href="request__parser_8c.html#a2be79a69ae9cfd7986035cda761f6077">More...</a><br /></td></tr>
+<tr class="separator:a2be79a69ae9cfd7986035cda761f6077"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa69d0e1c6ec52f9a34521af783fae5a8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#aa69d0e1c6ec52f9a34521af783fae5a8">freeKvpTokens</a> (char **papcTokens, int iFrom, int iTo)</td></tr>
+<tr class="memdesc:aa69d0e1c6ec52f9a34521af783fae5a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free the remaining tokens of an array filled by kvpParseInputs or kvpParseOutputs, then the array itself.  <a href="request__parser_8c.html#aa69d0e1c6ec52f9a34521af783fae5a8">More...</a><br /></td></tr>
+<tr class="separator:aa69d0e1c6ec52f9a34521af783fae5a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3bc963f8d781ea2b3193bf2e138e7cd0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="request__parser_8c.html#a3bc963f8d781ea2b3193bf2e138e7cd0">kvpParseInputs</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **pmsConf, <a class="el" href="service_8h.html#structservice">service</a> *s, <a class="el" href="service_8h.html#structmap">map</a> *request_inputs, <a class="el" href="service_8h.html#structmaps">maps</a> **request_output, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *hInternet)</td></tr>
 <tr class="memdesc:a3bc963f8d781ea2b3193bf2e138e7cd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse inputs provided as KVP and store them in a maps.  <a href="request__parser_8c.html#a3bc963f8d781ea2b3193bf2e138e7cd0">More...</a><br /></td></tr>
 <tr class="separator:a3bc963f8d781ea2b3193bf2e138e7cd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -371,6 +377,53 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
+
+</div>
+</div>
+<a id="a2be79a69ae9cfd7986035cda761f6077"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2be79a69ae9cfd7986035cda761f6077">&#9670;&nbsp;</a></span>countKvpTokens()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int countKvpTokens </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>cSeparator</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Count the tokens that strtok() will return when splitting a string on a single separator character. </p>
+<p>The result is an upper bound (empty tokens are skipped by strtok()), suitable to size the array storing the tokens.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccValue</td><td>the string to split (not modified) </td></tr>
+    <tr><td class="paramname">cSeparator</td><td>the separator character </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the maximum number of tokens </dd></dl>
 
 </div>
 </div>
@@ -779,6 +832,58 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">pcpParts</td><td>Array of parts. </td></tr>
     <tr><td class="paramname">iNbParts</td><td>Number of valid entries in the array. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa69d0e1c6ec52f9a34521af783fae5a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa69d0e1c6ec52f9a34521af783fae5a8">&#9670;&nbsp;</a></span>freeKvpTokens()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void freeKvpTokens </td>
+          <td>(</td>
+          <td class="paramtype">char **&#160;</td>
+          <td class="paramname"><em>papcTokens</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iFrom</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iTo</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Free the remaining tokens of an array filled by kvpParseInputs or kvpParseOutputs, then the array itself. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">papcTokens</td><td>the array of allocated tokens </td></tr>
+    <tr><td class="paramname">iFrom</td><td>the index of the first token not yet freed </td></tr>
+    <tr><td class="paramname">iTo</td><td>the number of tokens stored in the array </td></tr>
   </table>
   </dd>
 </dl>
@@ -2144,7 +2249,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 15:59:42 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue Dec 15 2026 11:28:24 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

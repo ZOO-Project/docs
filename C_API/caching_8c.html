@@ -105,22 +105,22 @@ Functions</h2></td></tr>
 <tr class="memitem:a40c6416c07e48b959588aac37cd7cd8c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="caching_8c.html#a40c6416c07e48b959588aac37cd7cd8c">isAllowedPath</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccPath)</td></tr>
 <tr class="memdesc:a40c6416c07e48b959588aac37cd7cd8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure that the <a href="file://">file://</a> protocol is used only for allowed paths.  <a href="caching_8c.html#a40c6416c07e48b959588aac37cd7cd8c">More...</a><br /></td></tr>
 <tr class="separator:a40c6416c07e48b959588aac37cd7cd8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c6786ba608045251567e456505b1ef8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="caching_8c.html#a6c6786ba608045251567e456505b1ef8">addRequestToQueue</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsConf, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *hInternet, const char *url, bool req)</td></tr>
-<tr class="memdesc:a6c6786ba608045251567e456505b1ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a request in the download queue.  <a href="caching_8c.html#a6c6786ba608045251567e456505b1ef8">More...</a><br /></td></tr>
-<tr class="separator:a6c6786ba608045251567e456505b1ef8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52c30ceaec3ed2fc860f6d3105261bad"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="caching_8c.html#a52c30ceaec3ed2fc860f6d3105261bad">addRequestToQueue</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsConf, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *hInternet, const char *url, bool req)</td></tr>
+<tr class="memdesc:a52c30ceaec3ed2fc860f6d3105261bad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a request in the download queue.  <a href="caching_8c.html#a52c30ceaec3ed2fc860f6d3105261bad">More...</a><br /></td></tr>
+<tr class="separator:a52c30ceaec3ed2fc860f6d3105261bad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8fb65272941924823d5eeb17655f18d6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="caching_8c.html#a8fb65272941924823d5eeb17655f18d6">loadRemoteFile</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsConf, <a class="el" href="service_8h.html#structmap">map</a> **<a class="el" href="main__conf__read_8y.html#a0adbaa568d951cc05630f0e44dddaa7f">content</a>, <a class="el" href="ulinet_8h.html#structHINTERNET">HINTERNET</a> *hInternet, char *url)</td></tr>
 <tr class="memdesc:a8fb65272941924823d5eeb17655f18d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try to load file from cache or download a remote file if not in cache.  <a href="caching_8c.html#a8fb65272941924823d5eeb17655f18d6">More...</a><br /></td></tr>
 <tr class="separator:a8fb65272941924823d5eeb17655f18d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a6c6786ba608045251567e456505b1ef8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c6786ba608045251567e456505b1ef8">&#9670;&nbsp;</a></span>addRequestToQueue()</h2>
+<a id="a52c30ceaec3ed2fc860f6d3105261bad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52c30ceaec3ed2fc860f6d3105261bad">&#9670;&nbsp;</a></span>addRequestToQueue()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void addRequestToQueue </td>
+          <td class="memname">int addRequestToQueue </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> **&#160;</td>
           <td class="paramname"><em>ppmsConf</em>, </td>
@@ -159,6 +159,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 when the queue is full </dd></dl>
 
 </div>
 </div>
@@ -659,7 +660,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 11 2026 15:59:42 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Tue Dec 15 2026 11:28:24 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

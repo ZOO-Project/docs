@@ -109,12 +109,27 @@ Functions</h2></td></tr>
 <tr class="memitem:aa47faa34ef5d8f14355af8c482574881"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#aa47faa34ef5d8f14355af8c482574881">wait_frame_checked</a> (const char *pccContext, amqp_frame_t *frame)</td></tr>
 <tr class="memdesc:aa47faa34ef5d8f14355af8c482574881"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for a frame and check for errors.  <a href="service__internal__amqp_8c.html#aa47faa34ef5d8f14355af8c482574881">More...</a><br /></td></tr>
 <tr class="separator:aa47faa34ef5d8f14355af8c482574881"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad82ef61a047ca541390086dd1d3e5bf8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#ad82ef61a047ca541390086dd1d3e5bf8">send_msg</a> (const char *msg, const char *content_type)</td></tr>
-<tr class="memdesc:ad82ef61a047ca541390086dd1d3e5bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a message.  <a href="service__internal__amqp_8c.html#ad82ef61a047ca541390086dd1d3e5bf8">More...</a><br /></td></tr>
-<tr class="separator:ad82ef61a047ca541390086dd1d3e5bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c18a9f69ae8ebe5d553c9406f90c173"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#a5c18a9f69ae8ebe5d553c9406f90c173">send_msg</a> (const char *pccMessage, const char *pccContentType)</td></tr>
+<tr class="memdesc:a5c18a9f69ae8ebe5d553c9406f90c173"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a message.  <a href="service__internal__amqp_8c.html#a5c18a9f69ae8ebe5d553c9406f90c173">More...</a><br /></td></tr>
+<tr class="separator:a5c18a9f69ae8ebe5d553c9406f90c173"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fa83d2ba62c785ece8ab296c8ff4291"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#a7fa83d2ba62c785ece8ab296c8ff4291">send_msg_to</a> (const char *pccMessage, const char *pccContentType, const char *pccExchange, const char *pccRoutingKey, int iMandatory)</td></tr>
+<tr class="memdesc:a7fa83d2ba62c785ece8ab296c8ff4291"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a message to a specific exchange and routing key.  <a href="service__internal__amqp_8c.html#a7fa83d2ba62c785ece8ab296c8ff4291">More...</a><br /></td></tr>
+<tr class="separator:a7fa83d2ba62c785ece8ab296c8ff4291"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a095aa975ce3e4a55e70b356a54aa0487"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#a095aa975ce3e4a55e70b356a54aa0487">publish_amqp_msg</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, int *eres, <a class="el" href="service_8h.html#structmap">map</a> *pmRequest, <a class="el" href="service_8h.html#structmaps">maps</a> *pmsInputs, <a class="el" href="service_8h.html#structmaps">maps</a> *pmsOututs)</td></tr>
 <tr class="memdesc:a095aa975ce3e4a55e70b356a54aa0487"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish a message in RabbitMQ.  <a href="service__internal__amqp_8c.html#a095aa975ce3e4a55e70b356a54aa0487">More...</a><br /></td></tr>
 <tr class="separator:a095aa975ce3e4a55e70b356a54aa0487"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc0468141fc5c138af1b670c7c235a82"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#abc0468141fc5c138af1b670c7c235a82">publish_amqp_msg_to</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, int *eres, <a class="el" href="service_8h.html#structmap">map</a> *pmRequest, <a class="el" href="service_8h.html#structmaps">maps</a> *pmsInputs, <a class="el" href="service_8h.html#structmaps">maps</a> *pmsOututs, const char *pccTarget)</td></tr>
+<tr class="memdesc:abc0468141fc5c138af1b670c7c235a82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publish a message in RabbitMQ to a specific target.  <a href="service__internal__amqp_8c.html#abc0468141fc5c138af1b670c7c235a82">More...</a><br /></td></tr>
+<tr class="separator:abc0468141fc5c138af1b670c7c235a82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac50f41d294ca88fd48e4d0c2fec5702c"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#ac50f41d294ca88fd48e4d0c2fec5702c">getControlQueueName</a> (const char *pccTarget)</td></tr>
+<tr class="memdesc:ac50f41d294ca88fd48e4d0c2fec5702c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the name of the control queue of a ZOO-FPM.  <a href="service__internal__amqp_8c.html#ac50f41d294ca88fd48e4d0c2fec5702c">More...</a><br /></td></tr>
+<tr class="separator:ac50f41d294ca88fd48e4d0c2fec5702c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf294d29feb19f658dc0da9ea693a954"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#acf294d29feb19f658dc0da9ea693a954">bind_control_queue</a> (const char *pccTarget)</td></tr>
+<tr class="memdesc:acf294d29feb19f658dc0da9ea693a954"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare the control queue of the current ZOO-FPM.  <a href="service__internal__amqp_8c.html#acf294d29feb19f658dc0da9ea693a954">More...</a><br /></td></tr>
+<tr class="separator:acf294d29feb19f658dc0da9ea693a954"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2890ec25230452489e571b69f74dad26"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#a2890ec25230452489e571b69f74dad26">release_amqp_after_fork</a> ()</td></tr>
+<tr class="memdesc:a2890ec25230452489e571b69f74dad26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the AMQP connection inherited from the parent process.  <a href="service__internal__amqp_8c.html#a2890ec25230452489e571b69f74dad26">More...</a><br /></td></tr>
+<tr class="separator:a2890ec25230452489e571b69f74dad26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a042f9b399887719eab4a9790ac259171"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service__internal__amqp_8c.html#a042f9b399887719eab4a9790ac259171">close_amqp</a> ()</td></tr>
 <tr class="memdesc:a042f9b399887719eab4a9790ac259171"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the AMQP connection.  <a href="service__internal__amqp_8c.html#a042f9b399887719eab4a9790ac259171">More...</a><br /></td></tr>
 <tr class="separator:a042f9b399887719eab4a9790ac259171"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -170,6 +185,34 @@ Variables</h2></td></tr>
 
 <p>Bind AMQP. </p>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -2 in case of login failure, -3 in case we cannot open a channel </dd></dl>
+
+</div>
+</div>
+<a id="acf294d29feb19f658dc0da9ea693a954"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf294d29feb19f658dc0da9ea693a954">&#9670;&nbsp;</a></span>bind_control_queue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int bind_control_queue </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccTarget</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Declare the control queue of the current ZOO-FPM. </p>
+<p>The queue (see getControlQueueName) is exclusive and auto-deleted: it exists only while the connection of the control process is open, so that a message published to a ZOO-FPM which is not running anymore is returned to the publisher. Messages are published to the default exchange, so no binding is required. The queue becomes the one consumed by init_consumer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccTarget</td><td>the host name of the current ZOO-FPM </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 in case of success, -3 otherwise </dd></dl>
 
 </div>
 </div>
@@ -252,6 +295,33 @@ Variables</h2></td></tr>
 
 <p>Consume a message. </p>
 <dl class="section return"><dt>Returns</dt><dd>envelope.delivery_tag </dd></dl>
+
+</div>
+</div>
+<a id="ac50f41d294ca88fd48e4d0c2fec5702c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac50f41d294ca88fd48e4d0c2fec5702c">&#9670;&nbsp;</a></span>getControlQueueName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* getControlQueueName </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccTarget</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the name of the control queue of a ZOO-FPM. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccTarget</td><td>the host name of the ZOO-FPM </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>a newly allocated string "&lt;queue&gt;.&lt;pccTarget&gt;" </dd></dl>
 
 </div>
 </div>
@@ -435,11 +505,97 @@ Variables</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="service__internal__amqp_8c.html#abc0468141fc5c138af1b670c7c235a82" title="Publish a message in RabbitMQ to a specific target.">publish_amqp_msg_to</a> </dd></dl>
 
 </div>
 </div>
-<a id="ad82ef61a047ca541390086dd1d3e5bf8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad82ef61a047ca541390086dd1d3e5bf8">&#9670;&nbsp;</a></span>send_msg()</h2>
+<a id="abc0468141fc5c138af1b670c7c235a82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc0468141fc5c138af1b670c7c235a82">&#9670;&nbsp;</a></span>publish_amqp_msg_to()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void publish_amqp_msg_to </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *&#160;</td>
+          <td class="paramname"><em>eres</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmap">map</a> *&#160;</td>
+          <td class="paramname"><em>pmRequest</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsInputs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsOututs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccTarget</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Publish a message in RabbitMQ to a specific target. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the maps pointing to the main configuration file </td></tr>
+    <tr><td class="paramname">eres</td><td>the result status of the service </td></tr>
+    <tr><td class="paramname">pmRequest</td><td>the request as it has been parsed till now </td></tr>
+    <tr><td class="paramname">pmsInputs</td><td>the inputs maps </td></tr>
+    <tr><td class="paramname">pmsOututs</td><td>the outputs maps </td></tr>
+    <tr><td class="paramname">pccTarget</td><td>the target to publish the message to </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2890ec25230452489e571b69f74dad26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2890ec25230452489e571b69f74dad26">&#9670;&nbsp;</a></span>release_amqp_after_fork()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void release_amqp_after_fork </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Release the AMQP connection inherited from the parent process. </p>
+<p>To be called in a child process right after fork: the connection state is freed and the socket closed in the child only, without sending any frame on the connection which is still used by the parent process. </p>
+
+</div>
+</div>
+<a id="a5c18a9f69ae8ebe5d553c9406f90c173"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c18a9f69ae8ebe5d553c9406f90c173">&#9670;&nbsp;</a></span>send_msg()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -448,13 +604,13 @@ Variables</h2></td></tr>
           <td class="memname">int send_msg </td>
           <td>(</td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>msg</em>, </td>
+          <td class="paramname"><em>pccMessage</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>content_type</em>&#160;</td>
+          <td class="paramname"><em>pccContentType</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -465,7 +621,74 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Send a message. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccMessage</td><td>The message to be sent </td></tr>
+    <tr><td class="paramname">pccContentType</td><td>The content type of the message </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>0 in case of success </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="service__internal__amqp_8c.html#a7fa83d2ba62c785ece8ab296c8ff4291" title="Send a message to a specific exchange and routing key.">send_msg_to</a> </dd></dl>
+
+</div>
+</div>
+<a id="a7fa83d2ba62c785ece8ab296c8ff4291"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fa83d2ba62c785ece8ab296c8ff4291">&#9670;&nbsp;</a></span>send_msg_to()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int send_msg_to </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccMessage</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccContentType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccExchange</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccRoutingKey</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iMandatory</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Send a message to a specific exchange and routing key. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccMessage</td><td>The message to be sent </td></tr>
+    <tr><td class="paramname">pccContentType</td><td>The content type of the message </td></tr>
+    <tr><td class="paramname">pccExchange</td><td>The exchange to send the message to </td></tr>
+    <tr><td class="paramname">pccRoutingKey</td><td>The routing key to use </td></tr>
+    <tr><td class="paramname">iMandatory</td><td>The mandatory flag for the message </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 in case of success, negative value otherwise </dd></dl>
 
 </div>
 </div>
@@ -728,7 +951,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 15 2026 11:28:24 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Wed Dec 16 2026 15:36:46 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

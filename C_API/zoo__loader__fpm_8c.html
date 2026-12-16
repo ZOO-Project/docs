@@ -63,7 +63,8 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#define-members">Macros</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle">
 <div class="title">zoo_loader_fpm.c File Reference</div>  </div>
 </div><!--header-->
@@ -72,6 +73,7 @@ $(function() {
 <code>#include &quot;fcgi_config.h&quot;</code><br />
 <code>#include &quot;fcgi_stdio.h&quot;</code><br />
 <code>#include &lt;sys/wait.h&gt;</code><br />
+<code>#include &lt;signal.h&gt;</code><br />
 <code>#include &lt;errno.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;sys/types.h&gt;</code><br />
@@ -101,6 +103,24 @@ Functions</h2></td></tr>
 <tr class="memitem:a76ac1c5ebf6d7df8de121f96b2b50d7a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a76ac1c5ebf6d7df8de121f96b2b50d7a">runAsyncRequest</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **, <a class="el" href="service_8h.html#structmap">map</a> **, <a class="el" href="service_8h.html#structmap">map</a> **, json_object *)</td></tr>
 <tr class="memdesc:a76ac1c5ebf6d7df8de121f96b2b50d7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Specific includes.  <a href="zoo__loader__fpm_8c.html#a76ac1c5ebf6d7df8de121f96b2b50d7a">More...</a><br /></td></tr>
 <tr class="separator:a76ac1c5ebf6d7df8de121f96b2b50d7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20cadf1d4fc678ae1662f6aaa3c2ce1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a20cadf1d4fc678ae1662f6aaa3c2ce1f">removeWorker</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *, const char *)</td></tr>
+<tr class="separator:a20cadf1d4fc678ae1662f6aaa3c2ce1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbd59495094a70301979f581eb0551fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#afbd59495094a70301979f581eb0551fd">end_sql</a> ()</td></tr>
+<tr class="memdesc:afbd59495094a70301979f581eb0551fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call OGRCleanupAll.  <a href="zoo__loader__fpm_8c.html#afbd59495094a70301979f581eb0551fd">More...</a><br /></td></tr>
+<tr class="separator:afbd59495094a70301979f581eb0551fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09831971a1b7af41054dcdb68fdecf6a"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a09831971a1b7af41054dcdb68fdecf6a">getDbCurrentTime</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *)</td></tr>
+<tr class="separator:a09831971a1b7af41054dcdb68fdecf6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64aab673751cdac769dac26094a2010d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a64aab673751cdac769dac26094a2010d">isWorkerRecordCurrent</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *, const char *, const char *, int, const char *)</td></tr>
+<tr class="separator:a64aab673751cdac769dac26094a2010d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab8156356dbd3f5192c4f23173e658cb"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#aab8156356dbd3f5192c4f23173e658cb">handleControlMessage</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, char *pcMsg)</td></tr>
+<tr class="memdesc:aab8156356dbd3f5192c4f23173e658cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a message received on the control queue of this ZOO-FPM.  <a href="zoo__loader__fpm_8c.html#aab8156356dbd3f5192c4f23173e658cb">More...</a><br /></td></tr>
+<tr class="separator:aab8156356dbd3f5192c4f23173e658cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad25e22ffae95c402679bf67d5fa3513b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#ad25e22ffae95c402679bf67d5fa3513b">runControlLoop</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf)</td></tr>
+<tr class="memdesc:ad25e22ffae95c402679bf67d5fa3513b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main loop of the control process of this ZOO-FPM.  <a href="zoo__loader__fpm_8c.html#ad25e22ffae95c402679bf67d5fa3513b">More...</a><br /></td></tr>
+<tr class="separator:ad25e22ffae95c402679bf67d5fa3513b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61ae00ecbab2cef04674b958f75b1109"><td class="memItemLeft" align="right" valign="top">static pid_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a61ae00ecbab2cef04674b958f75b1109">forkControlProcess</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf)</td></tr>
+<tr class="memdesc:a61ae00ecbab2cef04674b958f75b1109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fork the control process of this ZOO-FPM.  <a href="zoo__loader__fpm_8c.html#a61ae00ecbab2cef04674b958f75b1109">More...</a><br /></td></tr>
+<tr class="separator:a61ae00ecbab2cef04674b958f75b1109"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1a84438c59fee0531af09711855b15f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#ac1a84438c59fee0531af09711855b15f">setMinZooLogLevel</a> (char *)</td></tr>
 <tr class="memdesc:ac1a84438c59fee0531af09711855b15f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the minimum log level for ZOO-Kernel.  <a href="zoo__loader__fpm_8c.html#ac1a84438c59fee0531af09711855b15f">More...</a><br /></td></tr>
 <tr class="separator:ac1a84438c59fee0531af09711855b15f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -109,6 +129,12 @@ Functions</h2></td></tr>
 <tr class="memitem:a8b3034c68cf16c43b52f2f7411ed5916"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a8b3034c68cf16c43b52f2f7411ed5916">cgiMain</a> ()</td></tr>
 <tr class="memdesc:a8b3034c68cf16c43b52f2f7411ed5916"><td class="mdescLeft">&#160;</td><td class="mdescRight">Main entry point for cgic.  <a href="zoo__loader__fpm_8c.html#a8b3034c68cf16c43b52f2f7411ed5916">More...</a><br /></td></tr>
 <tr class="separator:a8b3034c68cf16c43b52f2f7411ed5916"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a4d1a4a63e8a646c82933e6b87e2678c2"><td class="memItemLeft" align="right" valign="top">static char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__loader__fpm_8c.html#a4d1a4a63e8a646c82933e6b87e2678c2">pcaStartTime</a> =NULL</td></tr>
+<tr class="memdesc:a4d1a4a63e8a646c82933e6b87e2678c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start time of this ZOO-FPM, from the database server clock (see getDbCurrentTime).  <a href="zoo__loader__fpm_8c.html#a4d1a4a63e8a646c82933e6b87e2678c2">More...</a><br /></td></tr>
+<tr class="separator:a4d1a4a63e8a646c82933e6b87e2678c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a4697c9391d2c261679fb9a756527d212"></a>
@@ -183,6 +209,198 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="afbd59495094a70301979f581eb0551fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbd59495094a70301979f581eb0551fd">&#9670;&nbsp;</a></span>end_sql()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void end_sql </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Call OGRCleanupAll. </p>
+
+</div>
+</div>
+<a id="a61ae00ecbab2cef04674b958f75b1109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ae00ecbab2cef04674b958f75b1109">&#9670;&nbsp;</a></span>forkControlProcess()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static pid_t forkControlProcess </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fork the control process of this ZOO-FPM. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the maps containing the setting of the main.cfg file </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the PID of the control process, -1 in case of failure </dd></dl>
+
+</div>
+</div>
+<a id="a09831971a1b7af41054dcdb68fdecf6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09831971a1b7af41054dcdb68fdecf6a">&#9670;&nbsp;</a></span>getDbCurrentTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* getDbCurrentTime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aab8156356dbd3f5192c4f23173e658cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab8156356dbd3f5192c4f23173e658cb">&#9670;&nbsp;</a></span>handleControlMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void handleControlMessage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>pcMsg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Handle a message received on the control queue of this ZOO-FPM. </p>
+<p>Only runDismiss messages are expected. They are sent by a ZOO-Kernel to the ZOO-FPM whose host address is stored in the worker record of the job to dismiss (dismiss_worker_host and dismiss_worker_pid in the lenv section). If this record was created by this ZOO-FPM, the process group of the worker (the worker, the process running the service and its children) is killed. Then the runDismiss service is run while the job files are still available, and the job files and its database records are removed.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the maps containing the setting of the main.cfg file </td></tr>
+    <tr><td class="paramname">pcMsg</td><td>the message received </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a64aab673751cdac769dac26094a2010d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64aab673751cdac769dac26094a2010d">&#9670;&nbsp;</a></span>isWorkerRecordCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int isWorkerRecordCurrent </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20cadf1d4fc678ae1662f6aaa3c2ce1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20cadf1d4fc678ae1662f6aaa3c2ce1f">&#9670;&nbsp;</a></span>removeWorker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void removeWorker </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a76ac1c5ebf6d7df8de121f96b2b50d7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76ac1c5ebf6d7df8de121f96b2b50d7a">&#9670;&nbsp;</a></span>runAsyncRequest()</h2>
 
@@ -225,6 +443,41 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ad25e22ffae95c402679bf67d5fa3513b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad25e22ffae95c402679bf67d5fa3513b">&#9670;&nbsp;</a></span>runControlLoop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void runControlLoop </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Main loop of the control process of this ZOO-FPM. </p>
+<p>The control process consumes the control queue of this ZOO-FPM, which is named after its host address, as stored in the workers table (see getHostAddress, bind_control_queue and getControlQueueName), and forks a process to handle each message, so that dismiss requests are handled even when every async worker is busy.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the maps containing the setting of the main.cfg file </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ac1a84438c59fee0531af09711855b15f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac1a84438c59fee0531af09711855b15f">&#9670;&nbsp;</a></span>setMinZooLogLevel()</h2>
 
@@ -252,10 +505,36 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a4d1a4a63e8a646c82933e6b87e2678c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d1a4a63e8a646c82933e6b87e2678c2">&#9670;&nbsp;</a></span>pcaStartTime</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char* pcaStartTime =NULL</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Start time of this ZOO-FPM, from the database server clock (see getDbCurrentTime). </p>
+<p>Worker records created before this time belong to another ZOO-FPM which had the same host address. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Tue Dec 15 2026 11:28:25 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Wed Dec 16 2026 15:36:46 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

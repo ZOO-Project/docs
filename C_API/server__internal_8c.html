@@ -156,21 +156,18 @@ Functions</h2></td></tr>
 <tr class="memitem:a9a54ad06988b1bb6439ebbe301151597"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#a9a54ad06988b1bb6439ebbe301151597">removeSubdirectory</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, char *acDirectoryName)</td></tr>
 <tr class="memdesc:a9a54ad06988b1bb6439ebbe301151597"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a directory and its content.  <a href="server__internal_8c.html#a9a54ad06988b1bb6439ebbe301151597">More...</a><br /></td></tr>
 <tr class="separator:a9a54ad06988b1bb6439ebbe301151597"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab238192b32fe0dc267ed51aaebdfc63e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#ab238192b32fe0dc267ed51aaebdfc63e">getPidNamespaceId</a> (char *pcBuffer, size_t iLength)</td></tr>
-<tr class="memdesc:ab238192b32fe0dc267ed51aaebdfc63e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get an identifier of the PID namespace of the current process.  <a href="server__internal_8c.html#ab238192b32fe0dc267ed51aaebdfc63e">More...</a><br /></td></tr>
-<tr class="separator:ab238192b32fe0dc267ed51aaebdfc63e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9efc54670ef36c28e0073b5d459cfe28"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#a9efc54670ef36c28e0073b5d459cfe28">getHostAddress</a> (char *pcBuffer, size_t iLength)</td></tr>
 <tr class="memdesc:a9efc54670ef36c28e0073b5d459cfe28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the IPv4 address of the current host.  <a href="server__internal_8c.html#a9efc54670ef36c28e0073b5d459cfe28">More...</a><br /></td></tr>
 <tr class="separator:a9efc54670ef36c28e0073b5d459cfe28"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1187c33e06c3d81e04ccecdde6a261f6"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#a1187c33e06c3d81e04ccecdde6a261f6">readJobPidFile</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccJobId)</td></tr>
 <tr class="memdesc:a1187c33e06c3d81e04ccecdde6a261f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the content of the pid file of a job.  <a href="server__internal_8c.html#a1187c33e06c3d81e04ccecdde6a261f6">More...</a><br /></td></tr>
 <tr class="separator:a1187c33e06c3d81e04ccecdde6a261f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae72050b8964e9d97741e28204e232dc3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#ae72050b8964e9d97741e28204e232dc3">killLocalJob</a> (const char *pccJobId, const char *pccPidContent)</td></tr>
-<tr class="memdesc:ae72050b8964e9d97741e28204e232dc3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kill the process running a job if it runs in the current PID namespace.  <a href="server__internal_8c.html#ae72050b8964e9d97741e28204e232dc3">More...</a><br /></td></tr>
-<tr class="separator:ae72050b8964e9d97741e28204e232dc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2818899907da1935b90702f7a5c9fcfe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#a2818899907da1935b90702f7a5c9fcfe">addDismissInfoToLenv</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccJobId, const char *pccPidContent)</td></tr>
-<tr class="memdesc:a2818899907da1935b90702f7a5c9fcfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the information required by the runDismiss service to the lenv section.  <a href="server__internal_8c.html#a2818899907da1935b90702f7a5c9fcfe">More...</a><br /></td></tr>
-<tr class="separator:a2818899907da1935b90702f7a5c9fcfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6cdc40ad7e2e958f800164ddaff0a67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#ab6cdc40ad7e2e958f800164ddaff0a67">killLocalJob</a> (const char *pccPidContent)</td></tr>
+<tr class="memdesc:ab6cdc40ad7e2e958f800164ddaff0a67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kill the process running a job, using the PID stored in its pid file.  <a href="server__internal_8c.html#ab6cdc40ad7e2e958f800164ddaff0a67">More...</a><br /></td></tr>
+<tr class="separator:ab6cdc40ad7e2e958f800164ddaff0a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc66e45b7e4d0d321506a3802987dbff"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#abc66e45b7e4d0d321506a3802987dbff">addDismissInfoToLenv</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccJobId)</td></tr>
+<tr class="memdesc:abc66e45b7e4d0d321506a3802987dbff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the information required by the runDismiss service to the lenv section.  <a href="server__internal_8c.html#abc66e45b7e4d0d321506a3802987dbff">More...</a><br /></td></tr>
+<tr class="separator:abc66e45b7e4d0d321506a3802987dbff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae83fb86b5ad86e52e75ea5fc4c459a88"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server__internal_8c.html#ae83fb86b5ad86e52e75ea5fc4c459a88">removeJobArtifacts</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, char *pid)</td></tr>
 <tr class="memdesc:ae83fb86b5ad86e52e75ea5fc4c459a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the files and the database record of a job.  <a href="server__internal_8c.html#ae83fb86b5ad86e52e75ea5fc4c459a88">More...</a><br /></td></tr>
 <tr class="separator:ae83fb86b5ad86e52e75ea5fc4c459a88"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -270,8 +267,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a2818899907da1935b90702f7a5c9fcfe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2818899907da1935b90702f7a5c9fcfe">&#9670;&nbsp;</a></span>addDismissInfoToLenv()</h2>
+<a id="abc66e45b7e4d0d321506a3802987dbff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc66e45b7e4d0d321506a3802987dbff">&#9670;&nbsp;</a></span>addDismissInfoToLenv()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -286,13 +283,7 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>pccJobId</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>pccPidContent</em>&#160;</td>
+          <td class="paramname"><em>pccJobId</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -303,12 +294,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Add the information required by the runDismiss service to the lenv section. </p>
-<p>The runDismiss service may be run by a ZOO-FPM after the files of the job have been removed, so the information it needs is sent with the message: dismiss_job_id (the job identifier), dismiss_pid_info (the content of the pid file) and dismiss_run_id (the run_id from the lenv file of the job, if any).</p>
+<p>The runDismiss service may be run by a ZOO-FPM after the files of the job have been removed, so the information it needs is sent with the message: dismiss_job_id (the job identifier) and dismiss_run_id (the run_id from the lenv file of the job, if any).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pmsConf</td><td>the maps containing the setting of the main.cfg file </td></tr>
     <tr><td class="paramname">pccJobId</td><td>the job identifier </td></tr>
-    <tr><td class="paramname">pccPidContent</td><td>the content of the pid file of the job (may be NULL) </td></tr>
   </table>
   </dd>
 </dl>
@@ -622,44 +612,6 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ab238192b32fe0dc267ed51aaebdfc63e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab238192b32fe0dc267ed51aaebdfc63e">&#9670;&nbsp;</a></span>getPidNamespaceId()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void getPidNamespaceId </td>
-          <td>(</td>
-          <td class="paramtype">char *&#160;</td>
-          <td class="paramname"><em>pcBuffer</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>iLength</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Get an identifier of the PID namespace of the current process. </p>
-<p>The identifier is "&lt;hostname&gt;|&lt;target of /proc/self/ns/pid&gt;" (for instance "zoofpm-0|pid:[4026532611]"). A PID stored by a process is only meaningful for a process having the same identifier: ZOO-Kernel and ZOO-FPM may run in separate containers or pods sharing the tmpPath directory. The host name distinguishes hosts having the same namespace inode number (e.g. the initial namespace), the namespace target distinguishes containers sharing the host name (e.g. hostNetwork pods). On platforms where none of them is available, pcBuffer is set to an empty string.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pcBuffer</td><td>the buffer to store the identifier </td></tr>
-    <tr><td class="paramname">iLength</td><td>the size of pcBuffer </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="abe46e2de7f346b2e4389e528fac867f9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abe46e2de7f346b2e4389e528fac867f9">&#9670;&nbsp;</a></span>getServiceFromFile()</h2>
 
@@ -886,8 +838,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae72050b8964e9d97741e28204e232dc3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae72050b8964e9d97741e28204e232dc3">&#9670;&nbsp;</a></span>killLocalJob()</h2>
+<a id="ab6cdc40ad7e2e958f800164ddaff0a67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6cdc40ad7e2e958f800164ddaff0a67">&#9670;&nbsp;</a></span>killLocalJob()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -896,27 +848,16 @@ Functions</h2></td></tr>
           <td class="memname">void killLocalJob </td>
           <td>(</td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>pccJobId</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><em>pccPidContent</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>pccPidContent</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Kill the process running a job if it runs in the current PID namespace. </p>
+<p>Kill the process running a job, using the PID stored in its pid file. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pccJobId</td><td>the job identifier </td></tr>
-    <tr><td class="paramname">pccPidContent</td><td>the content of the pid file of the job </td></tr>
+    <tr><td class="paramname">pccPidContent</td><td>the content of the pid file of the job (may be NULL) </td></tr>
   </table>
   </dd>
 </dl>
@@ -1145,7 +1086,6 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Read the content of the pid file of a job. </p>
-<p>The pid file contains the PID of the process running the job and, since the PID namespace support, a second line with the PID namespace identifier returned by getPidNamespaceId.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pmsConf</td><td>the maps containing the setting of the main.cfg file </td></tr>
@@ -1523,7 +1463,7 @@ Functions</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 17 2026 14:23:36 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Thu Dec 17 2026 16:10:06 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

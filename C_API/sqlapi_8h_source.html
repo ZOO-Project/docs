@@ -119,7 +119,7 @@ $(function() {
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="preprocessor">#ifdef __cplusplus</span></div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span> {</div>
 <div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;  <a class="code" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> <span class="keywordtype">int</span> <a class="code" href="sqlapi_8h.html#aa6eb78b1593efae46163d173099da711">isSafeDollarQuotedValue</a>(<span class="keyword">const</span> <span class="keywordtype">char</span>*,<span class="keyword">const</span> <span class="keywordtype">char</span>*);</div>
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="preprocessor">#if defined(META_DB) || defined(USE_AMQP)</span></div>
 <div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;  <a class="code" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> <span class="keywordtype">char</span>* <a class="code" href="sqlapi_8c.html#ade0493dc51fc3f136fac899decbc277e">_createInitString</a>(<a class="code" href="service_8h.html#structmaps">maps</a>*,<span class="keyword">const</span> <span class="keywordtype">char</span>*);</div>
 <div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;  <a class="code" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> <span class="keywordtype">int</span> <a class="code" href="sqlapi_8c.html#aeb10bf12dff37e14e5e9ccc88fa17c1f">_init_sql</a>(<a class="code" href="service_8h.html#structmaps">maps</a>*,<span class="keyword">const</span> <span class="keywordtype">char</span>*);</div>
@@ -163,6 +163,7 @@ $(function() {
 <div class="ttc" id="azoo__loader__fpm_8c_html_a20cadf1d4fc678ae1662f6aaa3c2ce1f"><div class="ttname"><a href="zoo__loader__fpm_8c.html#a20cadf1d4fc678ae1662f6aaa3c2ce1f">removeWorker</a></div><div class="ttdeci">void removeWorker(maps *, const char *)</div></div>
 <div class="ttc" id="aservice_8h_html"><div class="ttname"><a href="service_8h.html">service.h</a></div></div>
 <div class="ttc" id="azoo__loader__fpm_8c_html_a64aab673751cdac769dac26094a2010d"><div class="ttname"><a href="zoo__loader__fpm_8c.html#a64aab673751cdac769dac26094a2010d">isWorkerRecordCurrent</a></div><div class="ttdeci">int isWorkerRecordCurrent(maps *, const char *, const char *, int, const char *)</div></div>
+<div class="ttc" id="asqlapi_8h_html_aa6eb78b1593efae46163d173099da711"><div class="ttname"><a href="sqlapi_8h.html#aa6eb78b1593efae46163d173099da711">isSafeDollarQuotedValue</a></div><div class="ttdeci">ZOO_DLL_EXPORT int isSafeDollarQuotedValue(const char *, const char *)</div><div class="ttdoc">Verify that a value can be written between two dollar-quote tags in a SQL query (for instance $q$valu...</div><div class="ttdef"><b>Definition:</b> sqlapi.c:395</div></div>
 <div class="ttc" id="asqlapi_8c_html_a62f724c476ef797c0f5e66c543f61ab3"><div class="ttname"><a href="sqlapi_8c.html#a62f724c476ef797c0f5e66c543f61ab3">cleanUpResultSet</a></div><div class="ttdeci">void cleanUpResultSet(const maps *pmsConf, int iConnectionId)</div><div class="ttdoc">Clean any memory allocated by executing a request.</div><div class="ttdef"><b>Definition:</b> sqlapi.c:361</div></div>
 <div class="ttc" id="aservice__json_8c_html_afee62fa2496752ba0d8d65de3cd5687c"><div class="ttname"><a href="service__json_8c.html#afee62fa2496752ba0d8d65de3cd5687c">filterJobByUser</a></div><div class="ttdeci">void filterJobByUser(maps *pmsConf, char **pcaClauseFinal, char *pcaClauseDate)</div><div class="ttdef"><b>Definition:</b> service_json.c:2410</div></div>
 <div class="ttc" id="asqlapi_8c_html_afbd59495094a70301979f581eb0551fd"><div class="ttname"><a href="sqlapi_8c.html#afbd59495094a70301979f581eb0551fd">end_sql</a></div><div class="ttdeci">void end_sql()</div><div class="ttdoc">Call OGRCleanupAll.</div><div class="ttdef"><b>Definition:</b> sqlapi.c:263</div></div>
@@ -181,7 +182,7 @@ $(function() {
 <div class="ttc" id="asqlapi_8c_html_a1d9724f5175beaea5f00a7c350ea0de6"><div class="ttname"><a href="sqlapi_8c.html#a1d9724f5175beaea5f00a7c350ea0de6">getCurrentId</a></div><div class="ttdeci">int getCurrentId(maps *pmsConf)</div><div class="ttdoc">Get the identifier of the current database.</div><div class="ttdef"><b>Definition:</b> sqlapi.c:373</div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 15:36:46 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Thu Dec 17 2026 14:23:36 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

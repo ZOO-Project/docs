@@ -62,7 +62,8 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#define-members">Macros</a>  </div>
+<a href="#define-members">Macros</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle">
 <div class="title">sqlapi.h File Reference</div>  </div>
 </div><!--header-->
@@ -78,6 +79,12 @@ Macros</h2></td></tr>
 <tr class="separator:adc531462b44b08617c0e5239bb67f310"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adce41a26817b4842888ae918ed8f7edf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8h.html#adce41a26817b4842888ae918ed8f7edf">SQL_AVAILABLE_SLOT</a>&#160;&#160;&#160;&quot;SELECT %s.checkAvailableExecutionSlot('%s','%s','%s',%d);&quot;</td></tr>
 <tr class="separator:adce41a26817b4842888ae918ed8f7edf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:aa6eb78b1593efae46163d173099da711"><td class="memItemLeft" align="right" valign="top"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8h.html#aa6eb78b1593efae46163d173099da711">isSafeDollarQuotedValue</a> (const char *, const char *)</td></tr>
+<tr class="memdesc:aa6eb78b1593efae46163d173099da711"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a value can be written between two dollar-quote tags in a SQL query (for instance $q$value$q$ with the tag "$q$").  <a href="sqlapi_8h.html#aa6eb78b1593efae46163d173099da711">More...</a><br /></td></tr>
+<tr class="separator:aa6eb78b1593efae46163d173099da711"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="adce41a26817b4842888ae918ed8f7edf"></a>
@@ -108,10 +115,50 @@ Macros</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="aa6eb78b1593efae46163d173099da711"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6eb78b1593efae46163d173099da711">&#9670;&nbsp;</a></span>isSafeDollarQuotedValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="service_8h.html#a25a4c8be42fe6068166c381a32d15663">ZOO_DLL_EXPORT</a> int isSafeDollarQuotedValue </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccValue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccTag</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify that a value can be written between two dollar-quote tags in a SQL query (for instance $q$value$q$ with the tag "$q$"). </p>
+<p>Inside a dollar-quoted string, PostgreSQL does not interpret any character: the string only ends on the next occurrence of the tag. A value is therefore safe if it does not contain the tag and if no end of the value forms the tag with the beginning of the closing tag (for the tag "$q$": a value ending with "$q"; for the tag "$$": a value ending with "$").</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pccValue</td><td>the value to verify </td></tr>
+    <tr><td class="paramname">pccTag</td><td>the dollar-quote tag ("$$", "$q$", ...) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the value is safe, 0 otherwise (including NULL) </dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 16 2026 15:36:46 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Thu Dec 17 2026 14:23:36 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

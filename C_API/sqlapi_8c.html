@@ -78,6 +78,9 @@ $(function() {
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:a2267900926b710479b22aed99beaf541"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#a2267900926b710479b22aed99beaf541">isValidConnectionId</a> (int iConnectionId)</td></tr>
+<tr class="memdesc:a2267900926b710479b22aed99beaf541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a connection identifier corresponds to an allocated slot.  <a href="sqlapi_8c.html#a2267900926b710479b22aed99beaf541">More...</a><br /></td></tr>
+<tr class="separator:a2267900926b710479b22aed99beaf541"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade0493dc51fc3f136fac899decbc277e"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#ade0493dc51fc3f136fac899decbc277e">_createInitString</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccKey)</td></tr>
 <tr class="memdesc:ade0493dc51fc3f136fac899decbc277e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a GDAL / OGR string for connecting to a db backend defined in the key section.  <a href="sqlapi_8c.html#ade0493dc51fc3f136fac899decbc277e">More...</a><br /></td></tr>
 <tr class="separator:ade0493dc51fc3f136fac899decbc277e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -126,6 +129,9 @@ Variables</h2></td></tr>
 <tr class="memitem:ae35aa8664be3d6adcd55382a1072c2d3"><td class="memItemLeft" align="right" valign="top">OGRDataSource **&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#ae35aa8664be3d6adcd55382a1072c2d3">ppoZooDS</a> = NULL</td></tr>
 <tr class="memdesc:ae35aa8664be3d6adcd55382a1072c2d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global GDALDataset pointer.  <a href="sqlapi_8c.html#ae35aa8664be3d6adcd55382a1072c2d3">More...</a><br /></td></tr>
 <tr class="separator:ae35aa8664be3d6adcd55382a1072c2d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad82593fa25eccad140ebd74720aa21f9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#ad82593fa25eccad140ebd74720aa21f9">iZooDsSize</a> = 0</td></tr>
+<tr class="memdesc:ad82593fa25eccad140ebd74720aa21f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of slots allocated in ppoZooDS (the "ds_nb" counter of the [lenv] section goes down when a connection is closed, the array never shrinks)  <a href="sqlapi_8c.html#ad82593fa25eccad140ebd74720aa21f9">More...</a><br /></td></tr>
+<tr class="separator:ad82593fa25eccad140ebd74720aa21f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3fa7eb381cd660cbd7648a0b05336bd5"><td class="memItemLeft" align="right" valign="top">OGRLayer *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sqlapi_8c.html#a3fa7eb381cd660cbd7648a0b05336bd5">poZooResultSet</a> = NULL</td></tr>
 <tr class="memdesc:a3fa7eb381cd660cbd7648a0b05336bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Global OGRLayer pointer pointing to the lastest result set.  <a href="sqlapi_8c.html#a3fa7eb381cd660cbd7648a0b05336bd5">More...</a><br /></td></tr>
 <tr class="separator:a3fa7eb381cd660cbd7648a0b05336bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -606,7 +612,66 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a2267900926b710479b22aed99beaf541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2267900926b710479b22aed99beaf541">&#9670;&nbsp;</a></span>isValidConnectionId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool isValidConnectionId </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iConnectionId</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify that a connection identifier corresponds to an allocated slot. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">iConnectionId</td><td>the connection identifier </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true if ppoZooDS[iConnectionId] can be accessed </dd></dl>
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="ad82593fa25eccad140ebd74720aa21f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad82593fa25eccad140ebd74720aa21f9">&#9670;&nbsp;</a></span>iZooDsSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int iZooDsSize = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number of slots allocated in ppoZooDS (the "ds_nb" counter of the [lenv] section goes down when a connection is closed, the array never shrinks) </p>
+
+</div>
+</div>
 <a id="a3fa7eb381cd660cbd7648a0b05336bd5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3fa7eb381cd660cbd7648a0b05336bd5">&#9670;&nbsp;</a></span>poZooResultSet</h2>
 
@@ -642,7 +707,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Thu Dec 17 2026 16:10:06 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Dec 18 2026 16:25:34 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

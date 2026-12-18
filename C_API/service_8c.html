@@ -92,6 +92,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a009f148423d095d490a0dc8d91ae774a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a009f148423d095d490a0dc8d91ae774a">isValidProcessId</a> (const char *pccPid)</td></tr>
 <tr class="memdesc:a009f148423d095d490a0dc8d91ae774a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid process identifier.  <a href="service_8c.html#a009f148423d095d490a0dc8d91ae774a">More...</a><br /></td></tr>
 <tr class="separator:a009f148423d095d490a0dc8d91ae774a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9309c33f9314e22147a0cda79649efd7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a9309c33f9314e22147a0cda79649efd7">isHiddenWpsService</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, const char *pccService)</td></tr>
+<tr class="memdesc:a9309c33f9314e22147a0cda79649efd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a service must not be invoked through a WPS request.  <a href="service_8c.html#a9309c33f9314e22147a0cda79649efd7">More...</a><br /></td></tr>
+<tr class="separator:a9309c33f9314e22147a0cda79649efd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a560336d0776a07269a37e5017078a1c1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="service_8c.html#a560336d0776a07269a37e5017078a1c1">isValidDateTime</a> (const char *pccDateTime)</td></tr>
 <tr class="memdesc:a560336d0776a07269a37e5017078a1c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify if a string is a valid date-time.  <a href="service_8c.html#a560336d0776a07269a37e5017078a1c1">More...</a><br /></td></tr>
 <tr class="separator:a560336d0776a07269a37e5017078a1c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -2801,6 +2804,45 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a9309c33f9314e22147a0cda79649efd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9309c33f9314e22147a0cda79649efd7">&#9670;&nbsp;</a></span>isHiddenWpsService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int isHiddenWpsService </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> *&#160;</td>
+          <td class="paramname"><em>pmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccService</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify if a service must not be invoked through a WPS request. </p>
+<p>The services are listed in the [hidden_wps_services] section of the main.cfg file (length, service, service_1, ...). The comparison is case-insensitive (the zcfg file lookup of DescribeProcess is). The "Deploy" and "Replace" entries also designate the service set as deploy_service_provider in the [servicesNamespace] section, the "Undeploy" entry the one set as undeploy_service_provider.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pmsConf</td><td>the maps containing the settings of the main.cfg file </td></tr>
+    <tr><td class="paramname">pccService</td><td>the service identifier </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the service is hidden for WPS requests, 0 otherwise </dd></dl>
+
+</div>
+</div>
 <a id="a560336d0776a07269a37e5017078a1c1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a560336d0776a07269a37e5017078a1c1">&#9670;&nbsp;</a></span>isValidDateTime()</h2>
 
@@ -3574,7 +3616,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 18 2026 16:25:34 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Dec 18 2026 18:56:47 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

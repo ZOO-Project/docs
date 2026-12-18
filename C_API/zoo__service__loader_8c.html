@@ -177,6 +177,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ac601b335a8cec163e1e6b881d6ef89ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__service__loader_8c.html#ac601b335a8cec163e1e6b881d6ef89ba">setSecurityFlags</a> (<a class="el" href="service_8h.html#structmaps">maps</a> *pmsConf, char *pcCgiQueryString)</td></tr>
 <tr class="memdesc:ac601b335a8cec163e1e6b881d6ef89ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the security flag for the current request.  <a href="zoo__service__loader_8c.html#ac601b335a8cec163e1e6b881d6ef89ba">More...</a><br /></td></tr>
 <tr class="separator:ac601b335a8cec163e1e6b881d6ef89ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad96f24b93dbc6d1869fbd9b6c5322b26"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__service__loader_8c.html#ad96f24b93dbc6d1869fbd9b6c5322b26">checkHiddenWpsServices</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsConf, const char *pccIdentifiers, bool bAllowInternal)</td></tr>
+<tr class="memdesc:ad96f24b93dbc6d1869fbd9b6c5322b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify that a WPS request does not target a service listed in the [hidden_wps_services] section of the main.cfg file.  <a href="zoo__service__loader_8c.html#ad96f24b93dbc6d1869fbd9b6c5322b26">More...</a><br /></td></tr>
+<tr class="separator:ad96f24b93dbc6d1869fbd9b6c5322b26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ac2f60c4f42de3bc5ff3aed85e3b0cf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="zoo__service__loader_8c.html#a9ac2f60c4f42de3bc5ff3aed85e3b0cf">ensureFiltered</a> (<a class="el" href="service_8h.html#structmaps">maps</a> **ppmsConf, const char *pccType)</td></tr>
 <tr class="memdesc:a9ac2f60c4f42de3bc5ff3aed85e3b0cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invoke the execution of the security module in case security is activated.  <a href="zoo__service__loader_8c.html#a9ac2f60c4f42de3bc5ff3aed85e3b0cf">More...</a><br /></td></tr>
 <tr class="separator:a9ac2f60c4f42de3bc5ff3aed85e3b0cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -511,6 +514,60 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad96f24b93dbc6d1869fbd9b6c5322b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad96f24b93dbc6d1869fbd9b6c5322b26">&#9670;&nbsp;</a></span>checkHiddenWpsServices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int checkHiddenWpsServices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="service_8h.html#structmaps">maps</a> **&#160;</td>
+          <td class="paramname"><em>ppmsConf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>pccIdentifiers</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>bAllowInternal</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify that a WPS request does not target a service listed in the [hidden_wps_services] section of the main.cfg file. </p>
+<p>A hidden service can only be executed through WPS when the request comes from an internal redirect of the web server (e.g. the htaccess RewriteRule used to display the HTML pages): the ZOO_WPS_INTERNAL environment variable (REDIRECT_ZOO_WPS_INTERNAL after a mod_rewrite internal redirect) must then contain the service identifier. A client cannot set environment variables (HTTP headers are prefixed with HTTP_).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ppmsConf</td><td>the maps pointing to the main.cfg file content </td></tr>
+    <tr><td class="paramname">pccIdentifiers</td><td>the comma-separated list of service identifiers </td></tr>
+    <tr><td class="paramname">bAllowInternal</td><td>accept internal redirects (Execute requests) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 if the request can continue, 1 if an exception was printed </dd></dl>
 
 </div>
 </div>
@@ -1531,7 +1588,7 @@ Variables</h2></td></tr>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Fri Dec 18 2026 16:25:34 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Fri Dec 18 2026 18:56:47 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>

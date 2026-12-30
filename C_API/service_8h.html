@@ -4748,7 +4748,7 @@ the next registry pointer </td></tr>
 </div><div class="memdoc">
 
 <p>Verify if a service must not be invoked through a WPS request. </p>
-<p>The services are listed in the [hidden_wps_services] section of the main.cfg file (length, service, service_1, ...). The comparison is case-insensitive (the zcfg file lookup of DescribeProcess is). The "Deploy" and "Replace" entries also designate the service set as deploy_service_provider in the [servicesNamespace] section, the "Undeploy" entry the one set as undeploy_service_provider.</p>
+<p>The services are listed in the [hidden_wps_services] section of the main.cfg file (length, service, service_1, ...). The comparison is case-insensitive (the zcfg file lookup of DescribeProcess is). The "*" entry hides every service. When the section is defined, the services set as deploy_service_provider and undeploy_service_provider in the [servicesNamespace] section are always hidden, even if they are not explicitly listed.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pmsConf</td><td>the maps containing the settings of the main.cfg file </td></tr>
@@ -5730,7 +5730,7 @@ the next registry pointer </td></tr>
 <div class="ttc" id="aservice_8h_html_a3180e0b7ab563c6c8bd9ad4f4ebd265b"><div class="ttname"><a href="service_8h.html#a3180e0b7ab563c6c8bd9ad4f4ebd265b">iMinZooLogLevel</a></div><div class="ttdeci">int iMinZooLogLevel</div><div class="ttdoc">The minimal global log level is used to filter messages based on their severity.</div><div class="ttdef"><b>Definition:</b> service.c:35</div></div>
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated on Wed Dec 23 2026 08:33:18 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
+Generated on Wed Dec 30 2026 13:56:58 for ZOO-Project by &#160;<a href="http://www.doxygen.org/index.html">
 <img class="footer" src="doxygen.png" alt="doxygen"/>
 </a> 1.8.17
 </small></address>
